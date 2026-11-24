@@ -1,0 +1,17 @@
+<main class="form-page">
+    <h1>{{title}}</h1>
+    <p role="status">{{message}}</p>
+    <span class="error">{{error_form}}</span>
+    <form method="post" action="?page={{page}}">
+        <input type="hidden" name="csrf_token" value="{{csrf}}">
+        <label for="otp">{{length}}-digit OTP <span class="required">*</span></label>
+        <input id="otp" name="otp" inputmode="numeric" pattern="[0-9]{{{length}}}" maxlength="{{length}}" autocomplete="one-time-code" required>
+        <span class="error">{{error_otp}}</span>
+        <button>Verify OTP</button>
+    </form>
+    <form method="post" action="?page={{page}}">
+        <input type="hidden" name="csrf_token" value="{{csrf}}">
+        <button id="resend_button" name="resend" value="1">Resend OTP</button>
+        <span id="resend_countdown" data-wait="{{wait}}"></span>
+    </form>
+</main>

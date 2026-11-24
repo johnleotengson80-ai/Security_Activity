@@ -1,0 +1,9 @@
+<fieldset>
+    <legend>{{question}}</legend>
+    <label for="answer_{{number}}">Your Answer <span class="required">*</span></label>
+    <input type="password" name="answer_{{number}}" id="answer_{{number}}" minlength="{{min}}" maxlength="{{max}}" pattern="[A-Za-z]+( [A-Za-z]+)*" required>
+    <span class="error">{{error}}</span>
+    <label for="repeat_{{number}}">Re-enter Answer <span class="required">*</span></label>
+    <input type="password" name="repeat_{{number}}" id="repeat_{{number}}" data-repeat="answer_{{number}}" required>
+    <span class="error">{{repeat_error}}</span>
+</fieldset>

@@ -1,0 +1,91 @@
+:root {
+    --red: #b00020;
+    --border: #777;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.system-name {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+header {
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    text-align: right;
+    padding: 12px 20px;
+}
+
+header a {
+    margin-left: 14px;
+}
+
+main {
+    max-width: 720px;
+    margin: 20px auto 60px;
+    padding: 0 20px;
+}
+
+.form-page form {
+    display: grid;
+    gap: 12px;
+}
+
+.field {
+    display: grid;
+    gap: 5px;
+}
+
+label,
+legend {
+    font-weight: bold;
+}
+
+input,
+select,
+textarea,
+button {
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+.required {
+    color: var(--red);
+}
+
+.optional {
+    color: var(--red);
+    font-size: 12px;
+}
+
+.error {
+    color: var(--red);
+    min-height: 18px;
+}
+
+.honeypot {
+    position: absolute;
+    left: -9999px;
+}
+
+fieldset {
+    display: grid;
+    gap: 6px;
+}
+
+footer {
+    border-top: 1px solid #ccc;
+    text-align: center;
+    padding: 12px;
+}
+
+nav form { display: inline; }
+a[aria-disabled="true"] { color: #666; }
+.error:empty { display: none; }

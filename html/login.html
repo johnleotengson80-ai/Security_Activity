@@ -1,0 +1,28 @@
+<main class="form-page">
+    <h1>Log-in</h1>
+    <p role="status">{{message}}</p>
+    <form method="post" action="?page=login">
+        <input type="hidden" name="csrf_token" value="{{csrf}}">
+        <span class="error">{{error_form}}</span>
+        <div class="field">
+            <label for="username">Username <span class="required">*</span></label>
+            <input id="username" name="username" value="{{username}}" maxlength="{{max}}" autocomplete="username" required>
+            <span class="error">{{error_username}}</span>
+        </div>
+        <div class="field">
+            <label for="password">Password <span class="required">*</span></label>
+            <input type="password" name="password" id="password" autocomplete="current-password" required>
+            <label><input type="checkbox" id="show-password"> Show Password</label>
+        </div>
+        <div class="field">
+            <label for="captcha">CAPTCHA <span class="required">*</span></label>
+            <img src="?page=captcha" alt="Six digits to enter below">
+            <input id="captcha" name="captcha" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+            <span class="error">{{error_captcha}}</span>
+        </div>
+        <button id="login-button" {{disabled}}>Log-in</button>
+    </form>
+    <p id="lock-countdown" data-wait="{{wait}}" role="status">{{lock_message}}</p>
+    <p><a id="register-link" {{register_attribute}}>Please register here</a></p>
+    <p {{forgot_hidden}}><a href="?page=forgot">Forgot Password? Reset Here</a></p>
+</main>

@@ -1,0 +1,22 @@
+.gym { max-width: 58rem; line-height: 1.5; color: #192e3b; }
+.gym h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .25rem; }
+.gym h2 { font-size: 1.3rem; }
+.gym section { margin: 1.5rem 0; }
+.gym .gym-notice { background: #e3f3ec; padding: .75rem 1rem; border-left: .25rem solid #286449; }
+.gym p:empty, .gym span.error:empty { display: none; }
+.gym-fields, .gym-actions { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+.gym-fields { padding: 1rem; border: 1px solid #bacad1; border-radius: .5rem; margin: 1rem 0; }
+.gym-fields label { max-width: 100%; }
+.gym-fields input, .gym-fields .error { display: block; max-width: 100%; }
+.gym button, .gym input { font: inherit; min-height: 44px; }
+.gym button { cursor: pointer; background: #183b4b; color: white; border: 0; border-radius: .3rem; padding: .55rem 1rem; }
+.gym button:hover { background: #265b70; }
+.gym a { color: #15566e; }
+.gym-actions a, .gym-fields a { display: inline-flex; align-items: center; min-height: 44px; }
+.gym :focus-visible { outline: 3px solid #0075a2; outline-offset: 2px; }
+.gym-list { padding: 0; list-style: none; }
+.gym-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: 1rem 0; border-bottom: 1px solid #bacad1; }
+.gym-row p { margin: .25rem 0 0; }
+@media (max-width: 36rem) {
+    .gym-fields label, .gym-fields input { width: 100%; }
+}

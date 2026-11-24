@@ -1,0 +1,12 @@
+<main class="gym" data-warning="{{warning}}" data-timeout="{{timeout}}">
+    <h1>Book a gym slot</h1>
+    <p>Up to {{limit}} bookings per day. All times are Philippine time.</p>
+    <p id="idle-warning" role="status"></p>
+    <p class="gym-notice" role="status">{{notice}}</p>
+    <p class="error" role="alert">{{error}}</p>
+    {{date_filter}}
+    <p role="status">{{date_status}}</p>
+    <ul class="gym-list">{{rows}}</ul>
+    <p>{{empty}}</p>
+    <a href="?page=my_reservations">View my reservations</a>
+</main>

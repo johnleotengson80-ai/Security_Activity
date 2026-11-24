@@ -1,0 +1,5 @@
+Require all denied
+# Let the CLI guard return the project's 404 response for this specific URL.
+<Files "monitor.php">
+    Require all granted
+</Files>

@@ -1,0 +1,8 @@
+<form method="get" class="gym-fields">
+    <input type="hidden" name="page" value="all_reservations">
+    <label>Member<input name="user" value="{{search}}" placeholder="Name, username or ID number"></label>
+    <label>Slot date<input type="date" name="date" value="{{date}}">
+        <span class="error">{{date_error}}</span></label>
+    <button type="submit">Search reservations</button>
+    <a href="?page=all_reservations">Clear filters</a>
+</form>

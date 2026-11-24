@@ -1,0 +1,66 @@
+<main class="dashboard" data-warning="{{warning}}" data-timeout="{{timeout}}" data-refresh="{{refresh}}">
+    <h1>Security monitoring</h1>
+    <p id="refresh-status" role="status">Loading security activity&hellip;</p>
+    <p id="idle-warning" role="status"></p>
+    <noscript>Enable JavaScript to load the dashboard data and chart.</noscript>
+    <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Today&rsquo;s overview</h2>
+        <dl class="metrics">
+            <div><dt>Successful log-ins</dt><dd id="metric-LOGIN_SUCCESS">&mdash;</dd></div>
+            <div><dt>Failed log-ins</dt><dd id="metric-LOGIN_FAILED">&mdash;</dd></div>
+            <div><dt>Accounts locked now</dt><dd id="metric-locked">&mdash;</dd></div>
+            <div><dt>IPs blocked now</dt><dd id="metric-blocked">&mdash;</dd></div>
+            <div><dt>OTPs sent</dt><dd id="metric-OTP_SENT">&mdash;</dd></div>
+            <div><dt>OTPs failed</dt><dd id="metric-OTP_FAILED">&mdash;</dd></div>
+            <div><dt>Alert emails sent</dt><dd id="metric-ALERT_EMAIL_SENT">&mdash;</dd></div>
+        </dl>
+    </section>
+    <div class="dashboard-grid">
+        <section class="panel">
+            <h2>Failed log-ins</h2>
+            <p>Last 24 hours &middot; Philippine time</p>
+            <div class="plot"><canvas id="failure-chart" role="img" aria-label="Hourly failed log-ins. Exact counts follow."></canvas></div>
+            <details><summary id="hours-heading">View hourly counts</summary>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="hours-heading">
+            <table><thead><tr><th scope="col">Hour starting</th><th scope="col">Failures</th></tr></thead>
+                <tbody id="hours"></tbody></table>
+        </div>
+            </details>
+        </section>
+        <section class="panel">
+            <h2 id="ips-heading">Top five IP addresses</h2>
+            <p>By failed log-ins in the last 24 hours</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ips-heading">
+            <table><thead><tr><th scope="col">IP address</th><th scope="col">Failures</th><th scope="col">Status</th></tr></thead>
+                <tbody id="ips"></tbody></table>
+        </div>
+        </section>
+    </div>
+    <section class="panel">
+        <h2 id="flags-heading">Monitoring flags</h2>
+        <p>Latest 50 findings</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="flags-heading">
+            <table><thead><tr><th scope="col">Flag date</th><th scope="col">Pattern</th><th scope="col">Target</th><th scope="col">Finding</th></tr></thead>
+                <tbody id="flags"></tbody></table>
+        </div>
+    </section>
+    <section class="panel">
+        <h2 id="events-heading">Activity log</h2>
+        <p>Latest 50 matching events &middot; Philippine time</p>
+        <form id="filters">
+            <label>From date<input type="date" name="from"></label>
+            <label>To date<input type="date" name="to"></label>
+            <label>Event type<select name="event"><option value="">All events</option>{{event_options}}</select></label>
+            <label>Username<input name="username" maxlength="{{max_name}}"></label>
+            <label>IP address<input name="ip"></label>
+            <button>Apply filters</button><button type="reset">Clear</button>
+        </form>
+        <p id="filter-error" class="error" role="alert"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="events-heading">
+            <table><thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Username typed</th><th scope="col">User ID</th><th scope="col">IP address</th><th scope="col">Browser</th><th scope="col">Details</th></tr></thead>
+                <tbody id="events"></tbody></table>
+        </div>
+    </section>
+</main>
+<script src="js/chart.umd.js" defer></script>
+<script src="js/dashboard.js" defer></script>

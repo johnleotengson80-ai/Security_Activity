@@ -1,0 +1,9 @@
+<main class="form-page">
+    <h1>Answer your security questions</h1>
+    <form method="post" action="?page=questions">
+        <input type="hidden" name="csrf_token" value="{{csrf}}">
+        {{fields}}
+        <span class="error">{{error_form}}</span>
+        <button>Verify answers</button>
+    </form>
+</main>

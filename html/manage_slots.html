@@ -1,0 +1,39 @@
+<main class="gym" data-warning="{{warning}}" data-timeout="{{timeout}}">
+    <h1>Manage time slots</h1>
+    <p>Blocking a date or deactivating a slot closes it to new bookings. Existing reservations stay confirmed.</p>
+    <p id="idle-warning" role="status"></p>
+    <p class="gym-notice" role="status">{{notice}}</p>
+    <p class="error" role="alert">{{error}}</p>
+    <section>
+        <h2>Daily schedule</h2>
+        {{date_filter}}
+        <p role="status">{{date_status}}</p>
+        {{close_date}}
+        <ul class="gym-list">{{rows}}</ul>
+        <p>{{empty}}</p>
+    </section>
+    <section id="slot-form">
+        <h2>{{form_title}}</h2>
+        <form method="post" class="gym-fields" id="slot-editor">
+            <input type="hidden" name="csrf_token" value="{{csrf}}">
+            <input type="hidden" name="action" value="{{action}}">
+            <input type="hidden" name="id" value="{{id}}">
+            <label>Date <span class="required">*</span>
+                <input type="date" name="slot_date" value="{{slot_date}}" min="{{today}}" required>
+                <span class="error">{{slot_date_error}}</span></label>
+            <label>Start time <span class="required">*</span>
+                <input type="time" name="start_time" value="{{start_time}}" required>
+                <span class="error">{{start_time_error}}</span></label>
+            <label>End time <span class="required">*</span>
+                <input type="time" name="end_time" value="{{end_time}}" required>
+                <span class="error">{{end_time_error}}</span></label>
+            <label>Capacity <span class="required">*</span>
+                <input type="number" name="capacity" value="{{capacity}}" min="1" max="65535" required>
+                <span class="error">{{capacity_error}}</span></label>
+            <button type="submit">{{form_title}}</button>
+        </form>
+        {{cancel_edit}}
+    </section>
+    <a href="?page=all_reservations">View all reservations</a>
+</main>
+<script src="js/slots.js" defer></script>

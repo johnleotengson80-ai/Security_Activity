@@ -1,0 +1,10 @@
+<main class="gym" data-warning="{{warning}}" data-timeout="{{timeout}}">
+    <h1>{{title}}</h1>
+    <p>Member cancellation closes {{cutoff}} hours before the start. All times are Philippine time.</p>
+    <p id="idle-warning" role="status"></p>
+    <p class="gym-notice" role="status">{{notice}}</p>
+    <p class="error" role="alert">{{error}}</p>
+    {{filters}}
+    <section><h2>Upcoming</h2><ul class="gym-list">{{upcoming}}</ul><p>{{upcoming_empty}}</p></section>
+    <section><h2>Past</h2><ul class="gym-list">{{past}}</ul><p>{{past_empty}}</p></section>
+</main>
