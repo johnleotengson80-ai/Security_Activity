@@ -1,0 +1,51 @@
+IT 107 | Gym Reservation | John Leo M. Tengson
+Phase 5 demo and draft design decisions
+
+Preparing the demonstration
+
+Open demo.sql in phpMyAdmin's Import screen on a disposable MySQL or MariaDB instance. It creates gym_reservation_demo, including all project tables. Use a fresh database name and a client that stops on the first SQL error. The dump has no DROP statements. The dates of future slots are relative to the import date in Philippine time.
+
+The five verified members are LabAna26, LabBen26, LabCara26, LabDan26 and LabEva26. Each uses the demonstration password DemoGym!Practice26. Their answers to Q1, Q2 and Q3 are milo, sam and cruz. PHP generated independent salted hashes for these fictional values. These are classroom credentials for the disposable database only.
+
+For a browser demo, point a separate local app configuration at gym_reservation_demo. Have the DBA apply scripts/app_grants.sql with that database name and the correct web account. The fixture addresses use example.test. For an email OTP demonstration, assign the chosen member an inbox you control in the demo database and configure working SMTP, or use a local test mailbox. For the dashboard, provision a separate verified administrator using scripts/admin_account.sql with the demo database name, profile details, hashes and a reachable inbox. Registration always creates a member. Keep the private config outside htdocs.
+
+Three quick demonstrations
+
+1. Browse tomorrow's schedule as LabAna26. She already has two confirmed bookings. The 08:00 slot is full; the 10:00 slot has one spot left. Trying the 14:00 slot should trigger the daily limit. Cancelling an eligible booking frees a place and allows a different booking.
+2. In the disposable application copy, run php scripts/monitor.php soon after import. The sample activity contains ten failures from one IP, one username seen from three IPs, five OTP failures in four minutes, and a successful overnight log-in. Expect four new flags, then zero new flags on an immediate second run. The synthetic activity illustrates detection; it does not represent actual emails or current lockouts.
+3. Compare the field-specific registration messages in error_messages.csv with the generic log-in message. Open the dashboard as a member and then as the demo admin. Observe the denial and dashboard-view events in the audit trail.
+
+Draft answers for the oral demo
+
+Why did I separate HTML and PHP?
+I can change a label or rearrange fields in html/ and keep the authoritative checks in php/. The template helper escapes displayed values. JavaScript provides immediate feedback, while PHP validates submissions even when browser checks are unavailable.
+
+Why do registration and log-in give different feedback?
+A person completing registration needs to know which field to fix. The live username availability check is an explicit registration feature. During log-in, the same credential message covers unknown names and wrong passwords. Recovery presents three believable questions even for an unused name.
+
+Why does a failed CAPTCHA leave the password counter alone?
+The CAPTCHA checks the submitted challenge first. Someone can mistype its digits without ever testing a password. I record CAPTCHA_FAILED and leave the account's password-failure count alone. This makes both the lockout and the dashboard count easier to interpret.
+
+Why use both account and IP limits?
+The account counter follows guesses against one person, including wrong recovery answers. Three, six and nine failures trigger waits of 15, 30 and 60 seconds. Ten failures from one IP within ten minutes trigger a ten-minute block even across names. One alert at each tier informs the owner without sending an email for every attempt.
+
+Why hash passwords, answers and OTPs?
+I only need to compare a submitted secret. password_hash generates a salt and records the algorithm information with the hash, so password_verify can check it later. The password-history check compares a proposed password with the latest three hashes. A six-digit OTP has few possible values, so hashing is only one part of its protection.
+
+What makes an OTP single use?
+The session identifies a specific challenge and purpose. The server checks its hash, expiry, attempts and consumed or cancelled time. A successful check consumes it within a transaction. Three incorrect entries cancel it. Sending a replacement cancels the old one; a cooldown and resend window limit requests.
+
+When does a user become signed in?
+A PHP session can already hold the CAPTCHA, CSRF token and an unfinished log-in. Only successful verification of the log-in OTP sets logged_in and regenerates the session ID. Protected routes check that state. The idle limit is fifteen minutes, and polling the dashboard does not extend it.
+
+Why encrypt health notes?
+The owner must be able to read the original text. I use AES-256-GCM with a fresh random IV and keep the authentication tag alongside the ciphertext. The application reads its key from private configuration. Keeping that key is essential for reading existing notes.
+
+How does the admin dashboard help?
+The web account appends audit events under restricted grants. The read-only dashboard checks the administrator's database role on both the page and JSON requests. The CLI monitor groups events in the last 24 hours; a unique key prevents repeated flags for the same pattern, target and day. A flag is something for the administrator to investigate.
+
+How do I prevent overbooking?
+The server serializes schedule writes, locks the slot and checks capacity and the member's daily count inside a transaction. A unique user-and-slot key prevents duplicate reservation rows. I keep this write queue short because this is a small gym. Members may cancel up to two hours before the start. Blocking a date closes new bookings while preserving existing confirmations.
+
+What would I show if asked about the ID number?
+The displayed ID number has its own unique constraint. The implemented schema uses a numeric primary key for foreign keys. The proposal calls the displayed ID number the primary key; I would identify this implementation difference during the demo.

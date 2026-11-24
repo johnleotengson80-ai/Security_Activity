@@ -1,0 +1,91 @@
+﻿Screen,Field or action,Condition,Message or response (braces mark a variable),Implementation
+Registration,Name,Required name blank,Please enter {field}.,php/register.php
+Registration,Name,Digit present,Numbers are not allowed in {field}.,php/register.php
+Registration,Name,Punctuation present,Special characters are not allowed in {field}.,php/register.php
+Registration,Name or address,Two adjacent spaces,Double space is not allowed.,php/register.php
+Registration,Name or locality,Outside allowed length,{field} must be 2 to 50 characters.,php/register.php
+Registration,Name,All uppercase,Do not use all capital letters.,php/register.php
+Registration,Name,Same letter three times,Three consecutive identical letters are not allowed.,php/register.php
+Registration,Name or locality,Word capitalization fails,First letter of {field} must be capital.,php/register.php
+Registration,Locality,Non-letter other than a space,{field} may contain letters and spaces only.,php/register.php
+Registration,ID number,"Format differs from four digits, hyphen, four digits",ID Number must follow the format xxxx-xxxx.,php/register.php
+Registration,ID number,Already in use,This ID Number is already registered.,php/register.php
+Registration,Birthdate,Unparseable or impossible date,Please enter a valid birthdate.,php/register.php
+Registration,Birthdate,Future date,Birthdate cannot be in the future.,php/register.php
+Registration,Birthdate,Age below 18,You must be at least 18 years old to register.,php/register.php
+Registration,Street,"Length, characters or spacing fail","Purok/Street must be 3 to 50 characters using letters, digits and spaces.",php/register.php
+Registration,ZIP,Other than four digits,ZIP must contain exactly 4 digits.,php/register.php
+Registration,Email,"Format, length or spaces fail",Please enter a valid email address.,php/register.php
+Registration,Email,Already in use,This email is already registered.,php/register.php
+Registration,Username,Format or length fails,"Username must be 6 to 20 characters, start with a letter, and contain letters and digits only.",php/register.php
+Registration,Username,Already in use,This username is already taken.,php/register.php
+Registration,Password,Outside length bounds,Password must be 8 to 64 characters.,php/register.php
+Registration,Password,Strength below Medium,Password strength is Weak. Choose a stronger password.,php/register.php
+Registration,Re-enter Password,Entries differ,Passwords do not match.,php/register.php
+Registration,Security question,Outside the question bank,Please select a valid security question.,php/register.php
+Registration,Questions,Same question selected twice,Choose three different security questions.,php/register.php
+Registration,Answer,"Length, characters or spacing fail","Answer must be 2 to 50 letters and spaces only, with no double spaces.",php/register.php
+Registration,Emergency contact,Wrong length or prefix,Contact number must be 11 digits and start with 09.,php/register.php
+Registration,Fitness goal,Outside allowed list,Please select a valid fitness goal.,php/register.php
+Registration,Membership plan,Outside allowed list,Please select a valid membership plan.,php/register.php
+Registration,Preferred start,"Missing, malformed or past date",Start date cannot be in the past.,php/register.php
+Registration,Health notes,"Characters, spacing or length fail","Health notes may contain letters, commas and spaces only.",php/register.php
+Registration,Privacy consent,Unticked,You must agree to the Privacy Notice to register.,php/register.php
+Registration,Other extension,Custom value fails validation,Name extension may contain letters only.,php/register.php
+Registration,Name extension,Unknown option,Please select a valid name extension.,php/register.php
+Registration,Honeypot,Hidden field filled,HTTP 400 with an empty body,php/register.php
+Account forms,Form,Missing or expired CSRF token,Your session form expired. Please try again.,php/auth.php; php/register.php; php/otp.php
+Account forms,CAPTCHA,Missing or wrong challenge response,The CAPTCHA code is incorrect.,php/auth.php; php/register.php; php/otp.php
+OTP,Code,Incorrect entry before last try,The OTP code is incorrect.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Code,Third wrong entry,OTP cancelled. Request another code.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Code,"Expired, cancelled, consumed or missing challenge",This OTP has expired or is no longer active. Request another code.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Resend,Cooldown or resend limit applies,Please wait before requesting another OTP.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Delivery,SMTP send failed,The email could not be sent. Please try again later.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Registration,Another registration request still holds the lock,Please try again in a moment.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Registration,Account creation transaction failed,The account could not be completed. Please try again.,php/codes.php; php/auth_otp.php; php/otp.php
+OTP,Log-in or reset OTP,Active lockout,Please wait until the lockout ends.,php/codes.php; php/auth_otp.php; php/otp.php
+Log-in and recovery,Username,"Wrong credentials, unverified account or active lock on log-in",Invalid username or password.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,Forgot username,Format fails,"Enter a username starting with a letter, using 6 to 20 letters and digits.",php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,Answer,Answer format fails,Enter 2 to 50 letters with single spaces.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,Re-enter answer,Entries differ,Answers do not match.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,Questions,Answers rejected or lockout active,Unable to verify your answers. Please try again later.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,Change password,Active lockout,Please wait until the lockout ends.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,New password,Length outside bounds or contains null byte,Use 8 to 64 password characters.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,New password,Weak,Password strength is Weak. Choose a stronger password.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,Confirm password,Entries differ,Mismatch Password,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Log-in and recovery,New password,Matches one of last three,You cannot reuse a recent password.,php/login.php; php/forgot.php; php/questions.php; php/reset_password.php
+Gym,Date filter,Invalid date,Choose a valid calendar date.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Form,CSRF mismatch,Your form expired. Reload the page and try again.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Action,Unsupported action for page,Choose an action available on this page.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Selection,Missing or malformed ID,Choose a valid slot or reservation.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Schedule,Write lock timed out,The schedule is busy. Please try again.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Permissions,Role or verification changed during write,Access denied.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Slot date,Invalid or past,Choose today or a future date.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Start time,Invalid format,Enter a valid start time.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Start time,Already started,Choose a future start time.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,End time,Invalid or earlier than or equal to start,End time must be later than start time on the same day.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Capacity,Noninteger or out of range,Enter a whole number from 1 to 65535.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Slot action,Slot missing,That time slot no longer exists.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Edit link,Slot missing,That slot no longer exists.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Booking,"Inactive, started or blocked",This time slot is closed to bookings.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Booking,Already confirmed,You already booked this slot.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Booking,Capacity reached,This slot is full. Please choose another time.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Booking,Two confirmed on date,You have reached the daily limit of 2 bookings.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Cancellation,Reservation missing or belongs to someone else,Reservation not found.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Cancellation,Less than two hours until start,Member cancellation closes 2 hours before the start.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Edit,Original slot has started,A slot that has started cannot be rescheduled.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Capacity,Below confirmed count,Capacity must cover the {count} confirmed bookings.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Move slot,Destination exceeds daily limit,Moving this slot would exceed a member?s daily booking limit.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Gym,Block or reopen,Date invalid or past,Select today or a future date.,php/gym.php; php/gym_actions.php; php/gym_slots.php
+Dashboard,Endpoint,Visitor or expired session,Please log in.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,Page or endpoint,Insufficient role,Access denied,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,Filter,More than one value submitted,Enter one value for {key}.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,Date,Malformed boundary,Choose a valid {key} date.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,Date range,End precedes start,The end date must be on or after the start date.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,IP,Malformed IPv4 or IPv6,Enter a valid IPv4 or IPv6 address.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,Filter,Username or event exceeds limit,The username or event type is too long.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Dashboard,Refresh,Fetch or rendering failed,Refresh failed. The displayed figures may be out of date.,php/dashboard.php; php/dashboard_data.php; js/dashboard.js
+Other,Availability check,Network or JSON failure,Could not check username.,php/bootstrap.php; index.php; js/register.js
+Other,Startup,Missing private configuration,Server configuration is missing.,php/bootstrap.php; index.php; js/register.js
+Other,Service,Unhandled application error,The service is temporarily unavailable. Please contact the gym administrator.,php/bootstrap.php; index.php; js/register.js
+Other,Route,Unknown page,Page Not Found,php/bootstrap.php; index.php; js/register.js
