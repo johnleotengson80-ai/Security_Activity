@@ -213,7 +213,7 @@ main.form-page.auth-page.auth-wide {
 }
 
 .auth-page #otp::placeholder {
-    color: #8b9992;
+    color: #8B9992;
     font-size: 24px;
     letter-spacing: .35em;
 }
