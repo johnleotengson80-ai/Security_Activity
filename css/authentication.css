@@ -7,7 +7,7 @@ body:has(.auth-page) {
     background:
         radial-gradient(
             ellipse at top right,
-            #13795b,
+            #13795B,
             transparent 50%
         ),
         radial-gradient(
