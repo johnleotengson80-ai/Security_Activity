@@ -195,7 +195,7 @@ main.form-page.auth-page.auth-wide {
 
 .auth-page .auth-submit:disabled {
     background: #e1e8e4;
-    color: #62736b;
+    color: #62736B;
     cursor: not-allowed;
 }
 
