@@ -567,7 +567,7 @@ a[aria-current="date"] {
 
 .schedule-board .tone-available {
     --tint: #e8f8ef;
-    --edge: #15803d;
+    --edge: #15803D;
 }
 
 .schedule-board .tone-full {
