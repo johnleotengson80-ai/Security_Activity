@@ -582,7 +582,7 @@ a[aria-current="date"] {
 
 .schedule-board .tone-closed {
     --tint: #eef0ef;
-    --edge: #64748b;
+    --edge: #64748B;
 }
 
 /* WEEKLY SLOT CARDS */
