@@ -1,6 +1,28 @@
-<form method="get" class="gym-fields">
-    <input type="hidden" name="page" value="{{page}}">
-    <label>Date<input type="date" name="date" value="{{date}}" required>
-        <span class="error">{{date_error}}</span></label>
-    <button type="submit">Show slots</button>
+<form method="get"
+      class="gym-fields slot-date-filter">
+
+    <input type="hidden"
+           name="page"
+           value="{{page}}">
+
+    <label>
+
+        Jump to a date
+
+        <input
+            type="date"
+            name="date"
+            value="{{date}}"
+            required>
+
+        <span class="error">
+            {{date_error}}
+        </span>
+
+    </label>
+
+    <button type="submit">
+        Show slots
+    </button>
+
 </form>

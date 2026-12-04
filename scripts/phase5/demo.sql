@@ -24,12 +24,9 @@ CREATE TABLE users (
     username VARCHAR(20) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     emergency_contact VARCHAR(11) NOT NULL,
-    fitness_goal ENUM('Weight Loss', 'Muscle Gain', 'Endurance', 'General Fitness') NOT NULL,
-    membership_plan ENUM('Monthly', 'Quarterly', 'Annual') NOT NULL,
-    preferred_start_date DATE NOT NULL,
-    health_notes_encrypted TEXT NULL,
-    health_notes_iv VARCHAR(24) NULL,
-    health_notes_tag VARCHAR(32) NULL,
+    fitness_goal ENUM('Weight Loss', 'Muscle Gain', 'Endurance', 'General Fitness') NULL DEFAULT NULL,
+    membership_plan ENUM('Monthly', 'Quarterly', 'Annual') NULL DEFAULT NULL,
+    preferred_start_date DATE NULL DEFAULT NULL,
     privacy_consent_at DATETIME NOT NULL,
     role ENUM('user', 'admin') NOT NULL DEFAULT 'user',
     email_verified TINYINT(1) NOT NULL DEFAULT 0,
@@ -155,11 +152,12 @@ CREATE TABLE reservations (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id BIGINT UNSIGNED NOT NULL,
     slot_id BIGINT UNSIGNED NOT NULL,
-    status ENUM('confirmed', 'cancelled') NOT NULL DEFAULT 'confirmed',
+    group_name VARCHAR(100) NULL,
+    status ENUM('confirmed', 'cancelled', 'pending', 'cancellation_requested') NOT NULL DEFAULT 'pending',
+    cancellation_reason VARCHAR(500) NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     cancelled_at DATETIME NULL,
     PRIMARY KEY (id),
-    UNIQUE KEY uq_user_slot (user_id, slot_id),
     INDEX idx_reservations_slot_status (slot_id, status),
     INDEX idx_reservations_user (user_id, status),
     CONSTRAINT fk_reservation_user FOREIGN KEY (user_id) REFERENCES users(id),
@@ -193,13 +191,13 @@ INSERT INTO security_answers (user_id,question_number,answer_hash) VALUES
 INSERT INTO password_history (user_id, password_hash) SELECT id,password_hash FROM users;
 INSERT INTO time_slots (id,slot_date,start_time,end_time,capacity) VALUES
 (1,CURDATE()+INTERVAL 1 DAY,'08:00','09:00',1),
-(2,CURDATE()+INTERVAL 1 DAY,'10:00','11:00',3),
-(3,CURDATE()+INTERVAL 1 DAY,'14:00','15:00',3),
-(4,CURDATE()+INTERVAL 2 DAY,'08:00','09:00',2),
-(5,CURDATE()-INTERVAL 1 DAY,'09:00','10:00',4);
-INSERT INTO reservations (user_id,slot_id,status,created_at,cancelled_at) VALUES
-(1,1,'confirmed',NOW(),NULL),(1,2,'confirmed',NOW(),NULL),(2,2,'confirmed',NOW(),NULL),
-(3,4,'cancelled',NOW()-INTERVAL 1 HOUR,NOW()),(4,5,'confirmed',NOW()-INTERVAL 2 DAY,NULL);
+(2,CURDATE()+INTERVAL 1 DAY,'10:00','11:00',1),
+(3,CURDATE()+INTERVAL 1 DAY,'14:00','15:00',1),
+(4,CURDATE()+INTERVAL 2 DAY,'08:00','09:00',1),
+(5,CURDATE()-INTERVAL 1 DAY,'09:00','10:00',1);
+INSERT INTO reservations (user_id,slot_id,group_name,status,created_at,cancelled_at) VALUES
+(1,1,'Campus Basketball Club','confirmed',NOW(),NULL),(2,2,'Student Council','confirmed',NOW(),NULL),
+(3,4,'Volleyball Club','cancelled',NOW()-INTERVAL 1 HOUR,NOW()),(4,5,'Campus Athletics','confirmed',NOW()-INTERVAL 2 DAY,NULL);
 -- Synthetic evidence for all four monitor rules. Times are relative to import.
 INSERT INTO activity_log (event_type,username_typed,user_id,ip_address,details,created_at) VALUES
 ('LOGIN_FAILED','LabBen26',2,'192.0.2.1','Demo failure',NOW()-INTERVAL 60 MINUTE),

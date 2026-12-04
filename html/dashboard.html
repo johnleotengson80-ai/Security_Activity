@@ -1,66 +1,633 @@
-<main class="dashboard" data-warning="{{warning}}" data-timeout="{{timeout}}" data-refresh="{{refresh}}">
-    <h1>Security monitoring</h1>
-    <p id="refresh-status" role="status">Loading security activity&hellip;</p>
+<main class="dashboard workspace security-dashboard"
+      data-warning="{{warning}}"
+      data-timeout="{{timeout}}"
+      data-refresh="{{refresh}}">
+
     <p id="idle-warning" role="status"></p>
-    <noscript>Enable JavaScript to load the dashboard data and chart.</noscript>
-    <section aria-labelledby="summary-heading">
-        <h2 id="summary-heading">Today&rsquo;s overview</h2>
-        <dl class="metrics">
-            <div><dt>Successful log-ins</dt><dd id="metric-LOGIN_SUCCESS">&mdash;</dd></div>
-            <div><dt>Failed log-ins</dt><dd id="metric-LOGIN_FAILED">&mdash;</dd></div>
-            <div><dt>Accounts locked now</dt><dd id="metric-locked">&mdash;</dd></div>
-            <div><dt>IPs blocked now</dt><dd id="metric-blocked">&mdash;</dd></div>
-            <div><dt>OTPs sent</dt><dd id="metric-OTP_SENT">&mdash;</dd></div>
-            <div><dt>OTPs failed</dt><dd id="metric-OTP_FAILED">&mdash;</dd></div>
-            <div><dt>Alert emails sent</dt><dd id="metric-ALERT_EMAIL_SENT">&mdash;</dd></div>
-        </dl>
-    </section>
-    <div class="dashboard-grid">
-        <section class="panel">
-            <h2>Failed log-ins</h2>
-            <p>Last 24 hours &middot; Philippine time</p>
-            <div class="plot"><canvas id="failure-chart" role="img" aria-label="Hourly failed log-ins. Exact counts follow."></canvas></div>
-            <details><summary id="hours-heading">View hourly counts</summary>
-                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="hours-heading">
-            <table><thead><tr><th scope="col">Hour starting</th><th scope="col">Failures</th></tr></thead>
-                <tbody id="hours"></tbody></table>
+
+    <!-- PAGE HEADING -->
+
+    <div class="security-heading">
+
+        <div>
+
+            <span class="security-eyebrow">
+                ADMINISTRATION / SECURITY
+            </span>
+
+            <h1>Security overview</h1>
+
+            <p>
+                Monitor authentication activity and
+                system security events.
+            </p>
+
         </div>
-            </details>
-        </section>
-        <section class="panel">
-            <h2 id="ips-heading">Top five IP addresses</h2>
-            <p>By failed log-ins in the last 24 hours</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="ips-heading">
-            <table><thead><tr><th scope="col">IP address</th><th scope="col">Failures</th><th scope="col">Status</th></tr></thead>
-                <tbody id="ips"></tbody></table>
-        </div>
-        </section>
+
+        <button type="button"
+                id="refresh-dashboard"
+                class="security-refresh-button">
+
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M20 11a8 8 0 1 0-2 6"/>
+                <path d="M20 4v7h-7"/>
+
+            </svg>
+
+            Refresh data
+
+        </button>
+
     </div>
-    <section class="panel">
-        <h2 id="flags-heading">Monitoring flags</h2>
-        <p>Latest 50 findings</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="flags-heading">
-            <table><thead><tr><th scope="col">Flag date</th><th scope="col">Pattern</th><th scope="col">Target</th><th scope="col">Finding</th></tr></thead>
-                <tbody id="flags"></tbody></table>
+
+    <!-- REFRESH STATUS -->
+
+    <div class="security-monitoring-status">
+
+        <span id="monitoring-indicator"
+              class="monitoring-indicator"
+              aria-hidden="true"></span>
+
+        <p id="refresh-status" role="status">
+            Loading security activity&hellip;
+        </p>
+
+    </div>
+
+    <noscript>
+        Enable JavaScript to load the dashboard data and chart.
+    </noscript>
+
+    <!-- SECURITY METRICS -->
+
+    <section class="security-overview"
+             aria-labelledby="summary-heading">
+
+        <div class="security-section-heading">
+
+            <h2 id="summary-heading">
+                Today's overview
+            </h2>
+
+            <p>
+                Daily authentication totals and
+                current security restrictions.
+            </p>
+
         </div>
+
+        <dl class="metrics security-metrics">
+
+            <!-- SUCCESSFUL LOGINS -->
+
+            <div class="security-metric metric-success">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="m9 12 2 2 4-4"/>
+
+                        </svg>
+
+                    </span>
+
+                    Successful logins
+
+                </dt>
+
+                <dd id="metric-LOGIN_SUCCESS">&mdash;</dd>
+
+                <small>Successful authentication</small>
+
+            </div>
+
+            <!-- FAILED LOGINS -->
+
+            <div class="security-metric metric-danger">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                            <path d="M12 8v5M12 16h.01"/>
+
+                        </svg>
+
+                    </span>
+
+                    Failed logins
+
+                </dt>
+
+                <dd id="metric-LOGIN_FAILED">&mdash;</dd>
+
+                <small>Failed authentication attempts</small>
+
+            </div>
+
+            <!-- LOCKED ACCOUNTS -->
+
+            <div class="security-metric metric-warning">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="4" y="10"
+                                  width="16" height="11" rx="2"/>
+
+                            <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+                            <path d="M12 14v3"/>
+
+                        </svg>
+
+                    </span>
+
+                    Accounts locked now
+
+                </dt>
+
+                <dd id="metric-locked">&mdash;</dd>
+
+                <small>Current account lockouts</small>
+
+            </div>
+
+            <!-- BLOCKED IP ADDRESSES -->
+
+            <div class="security-metric metric-purple">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m6 6 12 12"/>
+
+                        </svg>
+
+                    </span>
+
+                    IPs blocked now
+
+                </dt>
+
+                <dd id="metric-blocked">&mdash;</dd>
+
+                <small>Current IP restrictions</small>
+
+            </div>
+
+            <!-- OTP SENT -->
+
+            <div class="security-metric metric-primary">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="3" y="5"
+                                  width="18" height="14" rx="2"/>
+
+                            <path d="m3 7 9 6 9-6"/>
+
+                        </svg>
+
+                    </span>
+
+                    OTPs sent
+
+                </dt>
+
+                <dd id="metric-OTP_SENT">&mdash;</dd>
+
+                <small>Verification codes sent</small>
+
+            </div>
+
+            <!-- OTP FAILED -->
+
+            <div class="security-metric metric-danger">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <rect x="3" y="5"
+                                  width="18" height="14" rx="2"/>
+
+                            <path d="m9 9 6 6m0-6-6 6"/>
+
+                        </svg>
+
+                    </span>
+
+                    OTPs failed
+
+                </dt>
+
+                <dd id="metric-OTP_FAILED">&mdash;</dd>
+
+                <small>Failed code verification</small>
+
+            </div>
+
+            <!-- SECURITY ALERTS -->
+
+            <div class="security-metric metric-warning">
+
+                <dt>
+
+                    <span class="security-metric-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             aria-hidden="true">
+
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+
+                        </svg>
+
+                    </span>
+
+                    Alert emails sent
+
+                </dt>
+
+                <dd id="metric-ALERT_EMAIL_SENT">&mdash;</dd>
+
+                <small>Security notifications</small>
+
+            </div>
+
+        </dl>
+
     </section>
-    <section class="panel">
-        <h2 id="events-heading">Activity log</h2>
-        <p>Latest 50 matching events &middot; Philippine time</p>
+
+    <!-- ANALYTICS -->
+
+    <div class="dashboard-grid security-analytics">
+
+        <!-- FAILED LOGIN CHART -->
+
+        <section class="panel security-panel">
+
+            <div class="security-panel-heading">
+
+                <div>
+
+                    <span class="security-panel-eyebrow">
+                        AUTHENTICATION
+                    </span>
+
+                    <h2>Failed login activity</h2>
+
+                    <p>
+                        Last 24 hours &middot; Philippine time
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="chart-legend">
+
+                <span class="chart-legend-dot"></span>
+
+                Failed logins
+
+            </div>
+
+            <div class="plot">
+
+                <canvas
+                    id="failure-chart"
+                    role="img"
+                    aria-label="Hourly failed logins. Exact counts follow.">
+                </canvas>
+
+            </div>
+
+            <details class="hourly-details">
+
+                <summary id="hours-heading">
+                    View exact hourly counts
+                </summary>
+
+                <div class="table-scroll"
+                     tabindex="0"
+                     role="region"
+                     aria-labelledby="hours-heading">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Hour starting</th>
+                                <th scope="col">Failures</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="hours"></tbody>
+
+                    </table>
+
+                </div>
+
+            </details>
+
+        </section>
+
+        <!-- IP MONITORING -->
+
+        <section class="panel security-panel">
+
+            <div class="security-panel-heading">
+
+                <div>
+
+                    <span class="security-panel-eyebrow">
+                        NETWORK MONITORING
+                    </span>
+
+                    <h2 id="ips-heading">
+                        Top five IP addresses
+                    </h2>
+
+                    <p>
+                        By failed logins in the last 24 hours
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="table-scroll"
+                 tabindex="0"
+                 role="region"
+                 aria-labelledby="ips-heading">
+
+                <table class="security-ip-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">IP address</th>
+                            <th scope="col">Failures</th>
+                            <th scope="col">Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="ips"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- MONITORING FLAGS -->
+
+    <section class="panel security-panel">
+
+        <div class="security-panel-heading">
+
+            <div>
+
+                <span class="security-panel-eyebrow">
+                    SECURITY FINDINGS
+                </span>
+
+                <h2 id="flags-heading">
+                    Monitoring flags
+                </h2>
+
+                <p>Latest 50 findings</p>
+
+            </div>
+
+        </div>
+
+        <div class="table-scroll"
+             tabindex="0"
+             role="region"
+             aria-labelledby="flags-heading">
+
+            <table class="security-flags-table">
+
+                <thead>
+
+                    <tr>
+                        <th scope="col">Flag date</th>
+                        <th scope="col">Pattern</th>
+                        <th scope="col">Target</th>
+                        <th scope="col">Finding</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="flags"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- ACTIVITY LOG -->
+
+    <section class="panel security-panel">
+
+        <div class="security-panel-heading">
+
+            <div>
+
+                <span class="security-panel-eyebrow">
+                    AUDIT TRAIL
+                </span>
+
+                <h2 id="events-heading">
+                    Activity log
+                </h2>
+
+                <p>
+                    Latest 50 matching events
+                    &middot; Philippine time
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FILTERS -->
+
         <form id="filters">
-            <label>From date<input type="date" name="from"></label>
-            <label>To date<input type="date" name="to"></label>
-            <label>Event type<select name="event"><option value="">All events</option>{{event_options}}</select></label>
-            <label>Username<input name="username" maxlength="{{max_name}}"></label>
-            <label>IP address<input name="ip"></label>
-            <button>Apply filters</button><button type="reset">Clear</button>
+
+            <label>
+
+                From date
+
+                <input type="date" name="from">
+
+            </label>
+
+            <label>
+
+                To date
+
+                <input type="date" name="to">
+
+            </label>
+
+            <label>
+
+                Event type
+
+                <select name="event">
+
+                    <option value="">
+                        All events
+                    </option>
+
+                    {{event_options}}
+
+                </select>
+
+            </label>
+
+            <label>
+
+                Username
+
+                <input
+                    name="username"
+                    placeholder="Enter username"
+                    maxlength="{{max_name}}">
+
+            </label>
+
+            <label>
+
+                IP address
+
+                <input
+                    name="ip"
+                    placeholder="e.g. 192.0.2.1">
+
+            </label>
+
+            <div class="security-filter-actions">
+
+                <button type="submit">
+                    Apply filters
+                </button>
+
+                <button type="reset">
+                    Clear filters
+                </button>
+
+            </div>
+
         </form>
-        <p id="filter-error" class="error" role="alert"></p>
-        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="events-heading">
-            <table><thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Username typed</th><th scope="col">User ID</th><th scope="col">IP address</th><th scope="col">Browser</th><th scope="col">Details</th></tr></thead>
-                <tbody id="events"></tbody></table>
+
+        <p id="filter-error"
+           class="error"
+           role="alert"></p>
+
+        <div class="activity-table-heading">
+
+            <strong>Security events</strong>
+
+            <span id="event-count">
+                Loading events...
+            </span>
+
         </div>
+
+        <div class="table-scroll activity-table-scroll"
+             tabindex="0"
+             role="region"
+             aria-labelledby="events-heading">
+
+            <table class="security-events-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Time</th>
+                        <th scope="col">Event</th>
+                        <th scope="col">Username typed</th>
+                        <th scope="col">User ID</th>
+                        <th scope="col">IP address</th>
+                        <th scope="col">Browser</th>
+                        <th scope="col">Details</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="events"></tbody>
+
+            </table>
+
+        </div>
+
     </section>
+
+    <!-- SECURITY INFORMATION -->
+
+    <aside class="security-readonly-note">
+
+        <svg viewBox="0 0 24 24"
+             aria-hidden="true">
+
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5M12 7h.01"/>
+
+        </svg>
+
+        <div>
+
+            <strong>Read-only security monitoring</strong>
+
+            <p>
+                This dashboard displays recorded security
+                activity for administrative monitoring.
+                Security records cannot be modified here.
+            </p>
+
+        </div>
+
+    </aside>
+
 </main>
+
 <script src="js/chart.umd.js" defer></script>
-<script src="js/dashboard.js" defer></script>
+<script src="js/dashboard.js?v=2" defer></script>

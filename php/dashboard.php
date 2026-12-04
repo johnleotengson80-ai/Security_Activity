@@ -36,6 +36,13 @@ if ($json) {
     exit;
 }
 logActivity($pdo, 'ADMIN_VIEWED_DASHBOARD', $_SESSION['username'], $_SESSION['user_id']);
-$content = view('dashboard', ['warning' => IDLE_WARNING_SECONDS, 'timeout' => IDLE_TIMEOUT_SECONDS,
-    'refresh' => DASHBOARD_REFRESH_SECONDS, 'max_name' => USERNAME_MAX],
-    ['event_options' => options(array_combine(ACTIVITY_EVENTS, ACTIVITY_EVENTS))]);
+$elapsed = time() - (int) $_SESSION['login_time'];
+
+$content = view('dashboard', [
+    'warning' => max(0, SESSION_WARNING_SECONDS - $elapsed),
+    'timeout' => max(0, SESSION_TIMEOUT_SECONDS - $elapsed),
+    'refresh' => DASHBOARD_REFRESH_SECONDS,
+    'max_name' => USERNAME_MAX
+], [
+    'event_options' => options(array_combine(ACTIVITY_EVENTS, ACTIVITY_EVENTS))
+]);

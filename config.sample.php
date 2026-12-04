@@ -17,7 +17,6 @@ define('SMTP_FROM_EMAIL', 'your-account@example.com');
 define('SMTP_FROM_NAME', 'Gym Reservation');
 
 define('CAPTCHA_SECRET_KEY', 'replace-with-your-captcha-secret');
-define('HEALTH_NOTES_ENCRYPTION_KEY', 'replace-with-32-random-ascii-characters');
 define('ERROR_LOG_PATH', 'C:/xampp/gym_reservation_error.log');
 
 

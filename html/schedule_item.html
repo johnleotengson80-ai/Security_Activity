@@ -1,0 +1,28 @@
+<li class="agenda-item tone-{{tone}}"
+    id="session-{{id}}">
+
+    <span class="slot-symbol"
+          aria-hidden="true">
+
+        <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+        </svg>
+
+    </span>
+
+    <div class="agenda-slot-details">
+
+        <strong>{{time}}</strong>
+
+        <small class="agenda-slot-status">
+            {{state}}
+        </small>
+
+    </div>
+
+    <div class="agenda-actions">
+        {{actions}}
+    </div>
+
+</li>

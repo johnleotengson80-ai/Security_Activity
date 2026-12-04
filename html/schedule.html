@@ -1,0 +1,132 @@
+<section class="board schedule-board"
+         aria-label="{{mode}}">
+
+    <div class="board-bar">
+
+        <div class="calendar-heading">
+
+            <span class="calendar-eyebrow">
+                WEEKLY SCHEDULE
+            </span>
+
+            <strong>{{week_label}}</strong>
+
+        </div>
+
+        <span class="zone">
+            Philippine time
+        </span>
+
+    </div>
+
+    <div class="calendar-legend">
+
+        <span>
+            <i class="legend-dot available"></i>
+            Available
+        </span>
+
+        <span>
+            <i class="legend-dot full"></i>
+            Full
+        </span>
+
+        <span>
+            <i class="legend-dot booked"></i>
+            Booked
+        </span>
+
+        <span>
+            <i class="legend-dot closed"></i>
+            Closed
+        </span>
+
+    </div>
+
+    <div class="board-body">
+
+        <!-- DAILY SCHEDULE -->
+
+        <aside class="schedule-side">
+
+            <div class="daily-heading">
+
+                <h2>Daily schedule</h2>
+
+                <p>Select a date to view its time slots.</p>
+
+            </div>
+
+            <div class="month-strip">
+
+                <a aria-label="Previous week"
+                   href="?page={{page}}&amp;date={{previous}}">
+                    &lsaquo;
+                </a>
+
+                <strong>{{month}}</strong>
+
+                <a aria-label="Next week"
+                   href="?page={{page}}&amp;date={{next}}">
+                    &rsaquo;
+                </a>
+
+            </div>
+
+            <div class="day-strip">
+                {{days}}
+            </div>
+
+            <div class="agenda-heading" id="daily-slots">
+
+                <strong>Time slots</strong>
+
+                <span>{{date_label}}</span>
+
+            </div>
+
+            <p class="board-status">{{status}}</p>
+
+            <ul class="agenda">
+                {{rows}}
+            </ul>
+
+            <p class="board-empty">{{empty}}</p>
+
+            {{controls}}
+
+        </aside>
+
+        <!-- WEEKLY CALENDAR -->
+
+        <div class="calendar-main">
+
+            <div class="calendar-instructions">
+                Select a time slot to view its details.
+            </div>
+
+            <div class="grid-scroll"
+                 tabindex="0"
+                 role="region"
+                 aria-label="Weekly time slots">
+
+                <div class="week-grid">
+
+                    <div class="clock-head"
+                         aria-label="Time">
+                        Time
+                    </div>
+
+                    {{heads}}
+
+                    {{grid}}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

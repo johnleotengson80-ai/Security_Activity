@@ -1,0 +1,38 @@
+<form method="post"
+      class="gym-action group-booking-form">
+
+    <input type="hidden"
+           name="csrf_token"
+           value="{{csrf}}">
+
+    <input type="hidden"
+           name="id"
+           value="{{id}}">
+
+    <label>
+        Group name <span class="required">*</span>
+
+        <input
+            name="group_name"
+            maxlength="100"
+            value="{{group}}"
+            placeholder="e.g. Basketball Club"
+            required>
+
+    </label>
+
+    <button
+        type="submit"
+        name="action"
+        value="book"
+        class="booking-submit">
+
+        Request reservation &rarr;
+
+    </button>
+
+    <small class="booking-approval-note">
+        Subject to administrator approval.
+    </small>
+
+</form>

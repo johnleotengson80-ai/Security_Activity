@@ -1,12 +1,111 @@
-<main class="gym" data-warning="{{warning}}" data-timeout="{{timeout}}">
-    <h1>Book a gym slot</h1>
-    <p>Up to {{limit}} bookings per day. All times are Philippine time.</p>
+<main class="gym workspace booking-page"
+      data-warning="{{warning}}"
+      data-timeout="{{timeout}}">
+
     <p id="idle-warning" role="status"></p>
+
+    <div class="booking-heading">
+
+        <div>
+            <span class="booking-eyebrow">
+                MEMBER RESERVATIONS
+            </span>
+
+            <h1>Book a schedule</h1>
+
+            <p>
+                Find an available time slot for your next game.
+            </p>
+        </div>
+
+        <a class="btn primary"
+           href="?page=my_reservations">
+
+            My reservations &rarr;
+
+        </a>
+
+    </div>
+
+    <!-- BOOKING GUIDELINES -->
+
+    <div class="booking-guidelines">
+
+        <div class="booking-guide">
+
+            <div class="booking-guide-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <rect x="3" y="5"
+                          width="18" height="16" rx="2"/>
+                    <path d="M8 3v4M16 3v4M3 10h18"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>{{limit}} slots per day</strong>
+                <p>Daily booking limit per organizer</p>
+            </div>
+
+        </div>
+
+        <div class="booking-guide">
+
+            <div class="booking-guide-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="9" cy="8" r="3"/>
+                    <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                    <path d="M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>Group reservations</strong>
+                <p>Reserve the entire gymnasium</p>
+            </div>
+
+        </div>
+
+        <div class="booking-guide">
+
+            <div class="booking-guide-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>Admin approval</strong>
+                <p>Reservations require confirmation</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SYSTEM FEEDBACK -->
+
     <p class="gym-notice" role="status">{{notice}}</p>
-    <p class="error" role="alert">{{error}}</p>
-    {{date_filter}}
-    <p role="status">{{date_status}}</p>
-    <ul class="gym-list">{{rows}}</ul>
-    <p>{{empty}}</p>
-    <a href="?page=my_reservations">View my reservations</a>
+    <p class="error booking-error" role="alert">{{error}}</p>
+    <p class="error booking-error">{{date_error}}</p>
+
+    <!-- SCHEDULE -->
+
+    {{board}}
+
+    <aside class="booking-reminder">
+
+        <strong>Before your visit</strong>
+
+        <p>
+            Check your reservation status before going to
+            the gymnasium. A submitted request is not yet
+            a confirmed reservation.
+        </p>
+
+    </aside>
+
 </main>

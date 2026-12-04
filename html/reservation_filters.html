@@ -1,8 +1,112 @@
-<form method="get" class="gym-fields">
-    <input type="hidden" name="page" value="all_reservations">
-    <label>Member<input name="user" value="{{search}}" placeholder="Name, username or ID number"></label>
-    <label>Slot date<input type="date" name="date" value="{{date}}">
-        <span class="error">{{date_error}}</span></label>
-    <button type="submit">Search reservations</button>
-    <a href="?page=all_reservations">Clear filters</a>
+<form method="get"
+      class="gym-fields reservation-filter admin-reservation-filter">
+
+    <input
+        type="hidden"
+        name="page"
+        value="all_reservations">
+
+    <div class="reservation-filter-heading">
+
+        <h2>Search and filter</h2>
+
+        <p>
+            Find reservations by organizer,
+            schedule or status.
+        </p>
+
+    </div>
+
+    <!-- ORGANIZER SEARCH -->
+
+    <div class="field">
+
+        <label for="reservation-user">
+            Member or organizer
+        </label>
+
+        <input
+            id="reservation-user"
+            name="user"
+            value="{{search}}"
+            placeholder="Name, username or ID number">
+
+    </div>
+
+    <!-- DATE FILTER -->
+
+    <div class="field">
+
+        <label for="reservation-date">
+            Reservation date
+        </label>
+
+        <input
+            id="reservation-date"
+            type="date"
+            name="date"
+            value="{{date}}">
+
+        <span class="error">{{date_error}}</span>
+
+    </div>
+
+    <!-- STATUS FILTER -->
+
+    <div class="field">
+
+        <label for="reservation-status">
+            Reservation status
+        </label>
+
+        <select
+            id="reservation-status"
+            name="status">
+
+            <option value=""
+                    {{status_all_selected}}>
+                All statuses
+            </option>
+
+            <option value="pending"
+                    {{status_pending_selected}}>
+                Pending
+            </option>
+
+            <option value="confirmed"
+                    {{status_confirmed_selected}}>
+                Confirmed
+            </option>
+
+            <option value="cancellation_requested"
+                    {{status_requested_selected}}>
+                Cancellation requested
+            </option>
+
+            <option value="cancelled"
+                    {{status_cancelled_selected}}>
+                Cancelled
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- FILTER ACTIONS -->
+
+    <div class="reservation-filter-actions">
+
+        <button type="submit">
+            Search
+        </button>
+
+        <a class="btn"
+           href="?page=all_reservations">
+
+            Clear filters
+
+        </a>
+
+    </div>
+
 </form>

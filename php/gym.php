@@ -29,7 +29,7 @@ $editing = filter_var($_GET['edit'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['m
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = gymField($_POST, 'action');
-    $allowed = ['slots' => ['book'], 'my_reservations' => ['cancel'], 'all_reservations' => ['cancel'],
+    $allowed = ['slots' => ['book'], 'my_reservations' => ['request_cancellation'], 'all_reservations' => ['confirm_booking', 'confirm_cancellation'],
         'manage_slots' => ['create', 'edit', 'open_slot', 'close_slot', 'block_date', 'unblock_date']];
     $id = filter_var($_POST['id'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0;
     if (!verifyCsrf()) {
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['action'] = 'Your form expired. Reload the page and try again.';
     } elseif (!in_array($action, $allowed[$page], true)) {
         $errors['action'] = 'Choose an action available on this page.';
-    } elseif (in_array($action, ['book', 'cancel', 'edit', 'open_slot', 'close_slot'], true) && !$id) {
+    } elseif (in_array($action, ['book', 'request_cancellation', 'confirm_booking', 'confirm_cancellation', 'edit', 'open_slot', 'close_slot'], true) && !$id) {
         $errors['action'] = 'Choose a valid slot or reservation.';
     } elseif ($action === 'create' || $action === 'edit') {
         $fields = slotFields($_POST, $errors);
@@ -57,10 +57,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if (!$currentRole || ($adminPage && $currentRole !== 'admin')) throw new DomainException('Access denied.');
                 switch ($action) {
                     case 'book':
-                        $notice = bookSlot($pdo, $id, $userId);
+                        if ($currentRole === 'admin') throw new DomainException('Only members can request a reservation.');
+                        $notice = bookSlot($pdo, $id, $userId, gymField($_POST, 'group_name'));
                         break;
-                    case 'cancel':
-                        $notice = cancelBooking($pdo, $id, $userId, $adminPage);
+                    case 'request_cancellation':
+                        if ($currentRole === 'admin') throw new DomainException('Only the member can request cancellation.');
+                        $notice = requestCancellation($pdo, $id, $userId, gymField($_POST, 'reason'));
+                        break;
+                    case 'confirm_booking':
+                    case 'confirm_cancellation':
+                        $notice = confirmReservationAction($pdo, $id, $action);
                         break;
                     case 'create':
                     case 'edit':
@@ -81,16 +87,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             if (!$errors) {
                 $_SESSION['gym_notice'] = $notice;
-                $filters = array_filter(['date' => $date, 'user' => $search], 'strlen');
+                $filters = [
+    'date' => $date,
+    'user' => $search
+];
+
+if ($page === 'all_reservations') {
+
+    $selectedStatus = gymField($_GET, 'status');
+
+    if (in_array(
+        $selectedStatus,
+        [
+            'pending',
+            'confirmed',
+            'cancellation_requested',
+            'cancelled'
+        ],
+        true
+    )) {
+        $filters['status'] = $selectedStatus;
+    }
+}
+
+$filters = array_filter($filters, 'strlen');
                 redirect($page . ($filters ? '&' . http_build_query($filters) : ''));
             }
         }
     }
 }
-$values = ['date' => $date, 'today' => date('Y-m-d'), 'search' => $search, 'notice' => $notice,
-    'error' => $errors['action'] ?? '', 'date_error' => $errors['date'] ?? '', 'csrf' => csrfToken(),
-    'warning' => IDLE_WARNING_SECONDS, 'timeout' => IDLE_TIMEOUT_SECONDS,
-    'limit' => MAX_DAILY_BOOKINGS, 'cutoff' => CANCELLATION_HOURS];
+$elapsed = time() - (int) $_SESSION['login_time'];
+
+$values = [
+    'date' => $date,
+    'today' => date('Y-m-d'),
+    'search' => $search,
+    'notice' => $notice,
+    'error' => $errors['action'] ?? '',
+    'date_error' => $errors['date'] ?? '',
+    'csrf' => csrfToken(),
+    'warning' => max(0, SESSION_WARNING_SECONDS - $elapsed),
+    'timeout' => max(0, SESSION_TIMEOUT_SECONDS - $elapsed),
+    'limit' => MAX_DAILY_BOOKINGS
+];
 
 function gymButton(string $action, int $id, string $label, string $targetDate = ''): string
 {

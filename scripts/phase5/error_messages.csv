@@ -29,7 +29,6 @@ Registration,Emergency contact,Wrong length or prefix,Contact number must be 11 
 Registration,Fitness goal,Outside allowed list,Please select a valid fitness goal.,php/register.php
 Registration,Membership plan,Outside allowed list,Please select a valid membership plan.,php/register.php
 Registration,Preferred start,"Missing, malformed or past date",Start date cannot be in the past.,php/register.php
-Registration,Health notes,"Characters, spacing or length fail","Health notes may contain letters, commas and spaces only.",php/register.php
 Registration,Privacy consent,Unticked,You must agree to the Privacy Notice to register.,php/register.php
 Registration,Other extension,Custom value fails validation,Name extension may contain letters only.,php/register.php
 Registration,Name extension,Unknown option,Please select a valid name extension.,php/register.php

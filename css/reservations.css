@@ -1,0 +1,697 @@
+/* ==========================================
+   GYMNASIUM RESERVATION
+   RESERVATION MANAGEMENT v1.0
+   ========================================== */
+
+.reservation-page {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto 48px;
+    padding: 32px clamp(16px, 3vw, 48px);
+    color: var(--ink);
+}
+
+/* PAGE HEADING */
+
+.reservations-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.reservations-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.reservation-page .reservations-heading h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -.045em;
+}
+
+.reservations-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.reservations-heading .btn {
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+   ========================================== */
+
+.reservation-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.reservation-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-pending,
+.status-pending {
+    --status-color: #92400e;
+    --status-bg: #fef3c7;
+}
+
+.stat-confirmed,
+.status-confirmed {
+    --status-color: #15803d;
+    --status-bg: #dcfce7;
+}
+
+.stat-requested,
+.status-cancellation_requested {
+    --status-color: #4338ca;
+    --status-bg: #eef2ff;
+}
+
+.stat-cancelled,
+.status-cancelled {
+    --status-color: #b91c1c;
+    --status-bg: #fef2f2;
+}
+
+.status-unknown {
+    --status-color: #475569;
+    --status-bg: #f1f5f9;
+}
+
+.reservation-stat-icon,
+.record-icon,
+.empty-state-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--status-color, var(--primary));
+    background: var(--status-bg, var(--soft));
+    border-radius: 11px;
+}
+
+.reservation-page svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.reservation-stat > strong {
+    margin-top: 18px;
+    color: var(--status-color);
+    font-size: 34px;
+    font-weight: 750;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.reservation-stat > span {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.reservation-summary-note {
+    margin: 12px 0 28px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   RESERVATION PANELS
+   ========================================== */
+
+.reservation-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 3fr)
+        minmax(0, 2fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.gym.reservation-page .reservation-panel {
+    min-width: 0;
+    margin: 0;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.reservation-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.reservation-panel-heading h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.reservation-panel-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.reservation-count {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 4px 8px;
+    background: var(--soft);
+    color: var(--primary);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.reservation-page .reservation-list {
+    display: grid;
+    gap: 16px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* ==========================================
+   RESERVATION RECORD
+   ========================================== */
+
+.reservation-record {
+    min-width: 0;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--status-color);
+    border-radius: 12px;
+}
+
+.reservation-record-header {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.record-title {
+    flex: 1;
+    min-width: 100px;
+}
+
+.record-reference {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.record-title h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.reservation-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 10px;
+    background: var(--status-bg);
+    color: var(--status-color);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.reservation-status::before {
+    content: "";
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* RECORD DETAILS */
+
+.reservation-record-details {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+
+.record-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.record-detail svg {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    color: var(--muted);
+}
+
+.record-detail > div {
+    min-width: 0;
+}
+
+.record-detail small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.record-detail strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.reservation-status-message {
+    padding: 12px 14px;
+    background: var(--status-bg);
+    color: var(--status-color);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* CANCELLATION REASON */
+
+.reservation-reason {
+    margin-top: 14px;
+    padding: 14px;
+    background: var(--soft);
+    border-radius: 8px;
+}
+
+.reservation-reason strong {
+    font-size: 12px;
+}
+
+.reservation-reason p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   RESERVATION ACTIONS
+   ========================================== */
+
+.reservation-record-actions {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.reservation-record-actions .gym-action {
+    margin: 0;
+}
+
+.reservation-page
+.reservation-record-actions button {
+    width: 100%;
+    min-height: 44px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.reservation-page
+.reservation-record-actions
+button:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+/* EXPANDABLE CANCELLATION FORM */
+
+.cancellation-panel {
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.cancellation-panel summary {
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.cancellation-panel summary:hover,
+.cancellation-panel[open] summary {
+    background: #fef2f2;
+}
+
+.cancellation-panel .cancellation-form {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    background: #fffafa;
+    border-top: 1px solid #fecaca;
+}
+
+.cancellation-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.reservation-page
+.cancellation-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    margin-top: 8px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5d1;
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+}
+
+.cancellation-help {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.reservation-page
+.cancellation-form
+.cancel-reservation-button {
+    background: #b91c1c;
+    color: #ffffff;
+}
+
+.reservation-page
+.cancellation-form
+.cancel-reservation-button:hover:not(:disabled) {
+    background: #991b1b;
+}
+
+/* ==========================================
+   EMPTY STATES
+   ========================================== */
+
+.reservation-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 18px;
+    background: #f8fbf9;
+    border: 1px dashed var(--field-edge);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+}
+
+.empty-state-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.reservation-empty h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.reservation-empty p {
+    max-width: 280px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reservation-empty .btn {
+    margin-top: 20px;
+}
+
+/* ==========================================
+   ADMIN FILTERS
+   ========================================== */
+
+.gym.reservation-page .reservation-filter {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        auto;
+    align-items: end;
+    gap: 16px;
+    margin: 0 0 24px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.reservation-filter-heading {
+    grid-column: 1 / -1;
+}
+
+.reservation-filter-heading h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.reservation-filter-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reservation-filter input:not([type="hidden"]) {
+    width: 100%;
+}
+
+.reservation-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.reservation-filter-actions button {
+    padding-inline: 22px;
+}
+
+/* ==========================================
+   FEEDBACK
+   ========================================== */
+
+.reservation-page .gym-notice:not(:empty) {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.reservation-error:not(:empty) {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.reservation-page #idle-warning:not(:empty) {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    margin-bottom: 20px;
+}
+
+/* GUIDELINES */
+
+.reservation-guidelines {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background: #eaf4ef;
+    border: 1px solid #d4e7dc;
+    border-radius: 12px;
+}
+
+.reservation-guidelines strong {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.reservation-guidelines p {
+    margin: 6px 0 0;
+    color: #526c60;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .reservation-layout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .reservation-record-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gym.reservation-page .reservation-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .reservation-summary {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .reservation-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reservation-record-details {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .gym.reservation-page .reservation-filter {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .reservation-filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .reservation-page {
+        padding: 24px 12px;
+    }
+
+    .reservations-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .reservations-heading .btn {
+        width: 100%;
+    }
+
+    .reservation-stat {
+        padding: 16px;
+    }
+
+    .reservation-stat > strong {
+        font-size: 28px;
+    }
+
+    .reservation-stat > span {
+        font-size: 12px;
+    }
+
+    .gym.reservation-page .reservation-panel {
+        padding: 16px;
+    }
+
+    .reservation-record {
+        padding: 16px;
+    }
+
+    .reservation-record-details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gym.reservation-page .reservation-filter {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px;
+    }
+
+    .reservation-filter-actions > * {
+        flex: 1;
+    }
+}

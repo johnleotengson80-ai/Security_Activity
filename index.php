@@ -7,18 +7,43 @@ require_once __DIR__ . '/php/view.php';
 
 $page = $_GET['page'] ?? 'home';
 header('Cache-Control: no-store, max-age=0');
+// Enforce idle and absolute session timeouts.
 if (!empty($_SESSION['logged_in'])) {
-    if (time() - $_SESSION['last_activity'] >= IDLE_TIMEOUT_SECONDS) {
+    $now = time();
+
+    $loginTime = (int) ($_SESSION['login_time'] ?? 0);
+    $lastActivity = (int) ($_SESSION['last_activity'] ?? 0);
+
+    // Absolute timeout: expires regardless of user activity.
+    $absoluteExpired =
+        $loginTime <= 0 ||
+        ($now - $loginTime) >= SESSION_TIMEOUT_SECONDS;
+
+    // Idle timeout: expires after inactivity.
+    $idleExpired =
+        $lastActivity <= 0 ||
+        ($now - $lastActivity) >= IDLE_TIMEOUT_SECONDS;
+
+    // End the session if either timeout is reached.
+    if ($absoluteExpired || $idleExpired) {
         endSession();
+
         if ($page === 'dashboard_data') {
             http_response_code(401);
             header('Content-Type: application/json');
-            exit(json_encode(['error' => 'Please log in.']));
+
+            exit(json_encode([
+                'error' => 'Your session has expired. Please log in again.'
+            ]));
         }
+
         redirect('login');
     }
-    // A background refresh must not keep an idle administrator signed in.
-    if ($page !== 'dashboard_data') $_SESSION['last_activity'] = time();
+
+    // Background refresh must not extend the idle session.
+    if ($page !== 'dashboard_data') {
+        $_SESSION['last_activity'] = $now;
+    }
 }
 if ($page === 'captcha') {
     require __DIR__ . '/php/captcha.php';
@@ -35,6 +60,7 @@ if ($page === 'check_username') {
     exit;
 }
 $loggedIn = !empty($_SESSION['logged_in']);
+$isAdmin = $loggedIn && $_SESSION['role'] === 'admin';
 if ($page === 'logout') {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf()) {
         endSession();
@@ -47,13 +73,9 @@ if ($loggedIn && !in_array($page, ['home', 'member', 'dashboard', 'dashboard_dat
 
 switch ($page) {
     case 'home':
-        if (!$loggedIn) {
-            $content = view('home');
-            break;
-        }
-        // The signed-in Home link opens the protected member page.
     case 'member':
         if (!$loggedIn) redirect('login');
+        if ($isAdmin) redirect('manage_slots');
         require __DIR__ . '/php/member.php';
         break;
     case 'slots':
@@ -87,19 +109,19 @@ switch ($page) {
         exit('Page Not Found');
 }
 
-$nav = view('nav_link', ['page' => 'home', 'label' => 'Home']);
-if ($loggedIn) {
-    $nav .= view('nav_link', ['page' => 'slots', 'label' => 'Book a slot']);
-    $nav .= view('nav_link', ['page' => 'my_reservations', 'label' => 'My reservations']);
-    if ($_SESSION['role'] === 'admin') {
-        $nav .= view('nav_link', ['page' => 'manage_slots', 'label' => 'Manage slots']);
-        $nav .= view('nav_link', ['page' => 'all_reservations', 'label' => 'All reservations']);
-        $nav .= view('nav_link', ['page' => 'dashboard', 'label' => 'Security dashboard']);
-    }
-    $nav .= view('logout', ['csrf' => csrfToken()]);
-} else {
-    if ($page !== 'register') $nav .= view('nav_link', ['page' => 'register', 'label' => 'Register']);
-    if ($page !== 'login') $nav .= view('nav_link', ['page' => 'login', 'label' => 'Log-in']);
+$links = [];
+if ($isAdmin) {
+    $links = ['manage_slots' => 'Manage slots', 'all_reservations' => 'All reservations', 'dashboard' => 'Security dashboard'];
+} elseif ($loggedIn) {
+    $links = ['slots' => 'Bookings', 'my_reservations' => 'My reservations'];
 }
-echo view('layout', ['system' => SYSTEM_NAME, 'year' => CURRENT_YEAR, 'owner' => COPYRIGHT_OWNER],
-    ['nav' => $nav, 'content' => $content]);
+$nav = '';
+foreach ($links as $route => $label) {
+    $active = $page === $route;
+    $nav .= view('nav_link', ['page' => $route, 'label' => $label, 'current' => $active ? 'page' : 'false']);
+}
+$account = $loggedIn ? view('logout', ['csrf' => csrfToken()]) :
+    view('nav_link', ['page' => 'login', 'label' => 'Log-in', 'current' => $page === 'login' ? 'page' : 'false']);
+echo view('layout', ['system' => SYSTEM_NAME, 'year' => CURRENT_YEAR, 'owner' => COPYRIGHT_OWNER,
+    'auth_version' => filemtime(__DIR__ . '/js/auth.js')],
+    ['nav' => $nav, 'account' => $account, 'content' => $content]);

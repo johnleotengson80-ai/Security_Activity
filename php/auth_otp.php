@@ -35,8 +35,18 @@ if ($post && formAllowed($flow['name'])) {
             logActivity($pdo, 'LOGIN_SUCCESS', $flow['name'], $flow['id']);
             $pdo->commit();
             session_regenerate_id(true);
-            $_SESSION = ['logged_in' => true, 'user_id' => $flow['id'], 'username' => $user['username'],
-                'role' => $user['role'], 'last_activity' => time()];
+
+            $now = time();
+
+            $_SESSION = [
+                'logged_in' => true,
+                'user_id' => $flow['id'],
+                'username' => $user['username'],
+                'role' => $user['role'],
+                'last_activity' => $now,
+                'login_time' => $now
+            ];
+
             redirect('member');
         }
     }

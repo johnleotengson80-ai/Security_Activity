@@ -3,8 +3,7 @@
 -- MySQL privileges add together. Table grants cannot undo a broader grant.
 GRANT SELECT, INSERT (id_number, first_name, middle_name, family_name, name_extension, birthdate, age,
     purok_street, barangay, municipality_city, province, country, zip_code, email, username, password_hash,
-    emergency_contact, fitness_goal, membership_plan, preferred_start_date, health_notes_encrypted,
-    health_notes_iv, health_notes_tag, privacy_consent_at, email_verified),
+    emergency_contact, fitness_goal, membership_plan, preferred_start_date, privacy_consent_at, email_verified),
     UPDATE (password_hash, failed_login_count, lockout_until)
     ON gym_reservation.users TO 'gym_app'@'127.0.0.1';
 GRANT SELECT, INSERT ON gym_reservation.security_answers TO 'gym_app'@'127.0.0.1';

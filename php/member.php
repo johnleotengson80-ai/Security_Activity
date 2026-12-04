@@ -1,20 +1,51 @@
 <?php
-// The account ID comes exclusively from the verified session.
-$notes = query(getDatabase(), 'SELECT health_notes_encrypted, health_notes_iv, health_notes_tag
-    FROM users WHERE id = ?', [$_SESSION['user_id']])->fetch();
-$section = '';
-if ($notes && $notes['health_notes_encrypted'] !== null) {
-    $iv = base64_decode($notes['health_notes_iv'], true);
-    $tag = base64_decode($notes['health_notes_tag'], true);
-    $ciphertext = base64_decode($notes['health_notes_encrypted'], true);
-    if ($ciphertext === false || $iv === false || strlen($iv) !== 12 || $tag === false || strlen($tag) !== 16) {
-        throw new RuntimeException('Incomplete encrypted health note.');
-    }
-    $plain = openssl_decrypt($ciphertext, 'aes-256-gcm',
-        hash('sha256', HEALTH_NOTES_ENCRYPTION_KEY, true), OPENSSL_RAW_DATA,
-        $iv, $tag);
-    if ($plain === false) throw new RuntimeException('Health note authentication failed.');
-    $section = view('health_notes', ['notes' => $plain]);
-}
-$content = view('member', ['username' => $_SESSION['username'], 'warning' => IDLE_WARNING_SECONDS,
-    'timeout' => IDLE_TIMEOUT_SECONDS], ['notes' => $section]);
+
+$next = query(
+    getDatabase(),
+    "SELECT s.slot_date, s.start_time, s.end_time
+     FROM reservations r
+     JOIN time_slots s ON s.id = r.slot_id
+     WHERE r.user_id = ?
+       AND r.status IN (
+           'confirmed',
+           'cancellation_requested'
+       )
+       AND TIMESTAMP(
+           s.slot_date,
+           s.start_time
+       ) > NOW()
+     ORDER BY s.slot_date, s.start_time
+     LIMIT 1",
+    [$_SESSION['user_id']]
+)->fetch();
+
+$summary = $next
+    ? date('l, F j', strtotime($next['slot_date']))
+    : 'No upcoming reservations';
+
+$detail = $next
+    ? date('g:i A', strtotime($next['start_time']))
+        . ' - '
+        . date('g:i A', strtotime($next['end_time']))
+        . ' | Philippine time'
+    : 'Choose a time slot from the gymnasium schedule.';
+
+// Preserve absolute session expiration.
+
+$elapsed = time() - (int) $_SESSION['login_time'];
+
+$content = view('member', [
+    'summary' => $summary,
+    'detail' => $detail,
+    'username' => $_SESSION['username'],
+
+    'warning' => max(
+        0,
+        SESSION_WARNING_SECONDS - $elapsed
+    ),
+
+    'timeout' => max(
+        0,
+        SESSION_TIMEOUT_SECONDS - $elapsed
+    )
+]);

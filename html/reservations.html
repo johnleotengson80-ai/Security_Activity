@@ -1,10 +1,330 @@
-<main class="gym" data-warning="{{warning}}" data-timeout="{{timeout}}">
-    <h1>{{title}}</h1>
-    <p>Member cancellation closes {{cutoff}} hours before the start. All times are Philippine time.</p>
+<main class="gym workspace reservations reservation-page {{reservation_page_class}}"
+      data-warning="{{warning}}"
+      data-timeout="{{timeout}}">
+
     <p id="idle-warning" role="status"></p>
-    <p class="gym-notice" role="status">{{notice}}</p>
-    <p class="error" role="alert">{{error}}</p>
+
+    <!-- PAGE HEADING -->
+
+    <div class="reservations-heading">
+
+        <div>
+
+            <span class="reservations-eyebrow">
+                {{page_label}}
+            </span>
+
+            <h1>{{title}}</h1>
+
+            <p>{{instructions}}</p>
+
+        </div>
+
+        <a class="btn primary"
+           href="?page=slots"
+           {{member_only_hidden}}>
+
+            + Book a schedule
+
+        </a>
+
+        <a class="btn primary"
+           href="?page=manage_slots"
+           {{admin_only_hidden}}>
+
+            Manage time slots &rarr;
+
+        </a>
+
+    </div>
+
+    <!-- SYSTEM FEEDBACK -->
+
+    <p class="gym-notice"
+       role="status">{{notice}}</p>
+
+    <p class="error reservation-error"
+       role="alert">{{error}}</p>
+
+    <!-- ADMIN FILTERS -->
+
     {{filters}}
-    <section><h2>Upcoming</h2><ul class="gym-list">{{upcoming}}</ul><p>{{upcoming_empty}}</p></section>
-    <section><h2>Past</h2><ul class="gym-list">{{past}}</ul><p>{{past_empty}}</p></section>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="reservation-summary">
+
+        <article class="reservation-stat stat-pending">
+
+            <div class="reservation-stat-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+
+            <strong>{{pending_count}}</strong>
+
+            <span>Pending</span>
+
+        </article>
+
+        <article class="reservation-stat stat-confirmed">
+
+            <div class="reservation-stat-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <rect x="3" y="5"
+                          width="18" height="16" rx="2"/>
+                    <path d="M8 3v4M16 3v4M3 10h18"/>
+                    <path d="m9 15 2 2 4-4"/>
+                </svg>
+            </div>
+
+            <strong>{{confirmed_count}}</strong>
+
+            <span>Confirmed</span>
+
+        </article>
+
+        <article class="reservation-stat stat-requested">
+
+            <div class="reservation-stat-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+
+            <strong>{{cancellation_count}}</strong>
+
+            <span>Cancellation requested</span>
+
+        </article>
+
+        <article class="reservation-stat stat-cancelled">
+
+            <div class="reservation-stat-icon">
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m9 9 6 6m0-6-6 6"/>
+                </svg>
+            </div>
+
+            <strong>{{cancelled_count}}</strong>
+
+            <span>Cancelled</span>
+
+        </article>
+
+    </div>
+
+    <p class="reservation-summary-note">
+        Status totals include all displayed reservation records.
+        All schedules use Philippine time.
+    </p>
+
+    <!-- ADMINISTRATOR APPROVAL QUEUE -->
+
+<section class="approval-panel"
+         {{admin_only_hidden}}>
+
+    <div class="approval-panel-heading">
+
+        <div class="approval-heading-content">
+
+            <div class="approval-icon"
+                 aria-hidden="true">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+
+            </div>
+
+            <div>
+
+                <span class="approval-eyebrow">
+                    ACTION REQUIRED
+                </span>
+
+                <h2>Approval queue</h2>
+
+                <p>
+                    Review reservation requests
+                    requiring your decision.
+                </p>
+
+            </div>
+
+        </div>
+
+        <span class="approval-count">
+            {{approval_count}}
+        </span>
+
+    </div>
+
+    <div class="approval-summary">
+
+        <div>
+            <strong>{{booking_approval_count}}</strong>
+            Booking requests
+        </div>
+
+        <div>
+            <strong>{{cancellation_approval_count}}</strong>
+            Cancellation requests
+        </div>
+
+    </div>
+
+    <ul class="gym-list approval-list">
+
+        {{approval_queue}}
+
+    </ul>
+
+    <div class="approval-empty"
+         {{approval_empty_hidden}}>
+
+        <div class="approval-empty-icon">
+
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <circle cx="12" cy="12" r="9"/>
+                <path d="m8 12 3 3 5-6"/>
+
+            </svg>
+
+        </div>
+
+        <h3>No requests requiring approval</h3>
+
+        <p>
+            There are no actionable requests matching
+            your current filters.
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- RESERVATION LISTS -->
+
+    <div class="reservation-layout">
+
+        <!-- UPCOMING -->
+
+        <section class="reservation-panel">
+
+            <div class="reservation-panel-heading">
+
+                <div>
+                    <h2>Upcoming reservations</h2>
+                    <p>Records with future start times.</p>
+                </div>
+
+                <span class="reservation-count">
+                    {{upcoming_count}}
+                </span>
+
+            </div>
+
+            <ul class="gym-list reservation-list">
+                {{upcoming}}
+            </ul>
+
+            <div class="reservation-empty"
+                 {{upcoming_hidden}}>
+
+                <div class="empty-state-icon">
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <rect x="3" y="5"
+                              width="18" height="16" rx="2"/>
+                        <path d="M8 3v4M16 3v4M3 10h18"/>
+                    </svg>
+                </div>
+
+                <h3>No upcoming reservations</h3>
+
+                <p>{{upcoming_empty}}</p>
+
+                <a class="btn primary"
+                   href="?page=slots"
+                   {{member_only_hidden}}>
+
+                    Explore schedules
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- RESERVATION HISTORY -->
+
+        <section class="reservation-panel">
+
+            <div class="reservation-panel-heading">
+
+                <div>
+                    <h2>Reservation history</h2>
+                    <p>Records with past start times.</p>
+                </div>
+
+                <span class="reservation-count">
+                    {{past_count}}
+                </span>
+
+            </div>
+
+            <ul class="gym-list reservation-list">
+                {{past}}
+            </ul>
+
+            <div class="reservation-empty"
+                 {{past_hidden}}>
+
+                <div class="empty-state-icon">
+                    <svg viewBox="0 0 24 24"
+                         aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-7"/>
+                        <path d="M3 4v5h5M12 7v5l3 2"/>
+                    </svg>
+                </div>
+
+                <h3>No reservation history</h3>
+
+                <p>{{past_empty}}</p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- CANCELLATION GUIDELINES -->
+
+    <aside class="reservation-guidelines"
+           {{member_only_hidden}}>
+
+        <strong>Need to cancel a reservation?</strong>
+
+        <p>
+            Submit your cancellation reason before your
+            scheduled time. Your reservation remains on
+            hold until an administrator approves your
+            cancellation request.
+        </p>
+
+    </aside>
+
 </main>
+<script src="js/reservations.js?v=1" defer></script>

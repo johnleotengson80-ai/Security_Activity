@@ -14,7 +14,7 @@ function nameError(string $field, string $value): string
     $value = trim($value);
     if ($value === '') return 'Please enter ' . $field . '.';
     if (preg_match('/\d/', $value)) return 'Numbers are not allowed in ' . $field . '.';
-    if (preg_match('/[^A-Za-z\s]/', $value)) return 'Special characters are not allowed in ' . $field . '.';
+    if (preg_match('/[^A-Za-z]/', $value)) return 'Special characters are not allowed in ' . $field . '.';
     if (strpos($value, '  ') !== false) return 'Double space is not allowed.';
     if (strlen($value) < NAME_MIN || strlen($value) > NAME_MAX) return $field . ' must be 2 to 50 characters.';
     if (strtoupper($value) === $value) return 'Do not use all capital letters.';
@@ -143,21 +143,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!preg_match('/^09[0-9]{9}$/', $contact)) {
             $errors['emergency_contact'] = 'Contact number must be 11 digits and start with 09.';
         }
-        if (!in_array($_POST['fitness_goal'] ?? '', ['Weight Loss', 'Muscle Gain', 'Endurance', 'General Fitness'], true)) {
-            $errors['fitness_goal'] = 'Please select a valid fitness goal.';
-        }
-        if (!in_array($_POST['membership_plan'] ?? '', ['Monthly', 'Quarterly', 'Annual'], true)) {
-            $errors['membership_plan'] = 'Please select a valid membership plan.';
-        }
-        $startDate = (string) ($_POST['preferred_start_date'] ?? '');
-        $start = DateTimeImmutable::createFromFormat('Y-m-d', $startDate);
-        if (!$start || $start->format('Y-m-d') !== $startDate || $start < new DateTimeImmutable('today')) {
-            $errors['preferred_start_date'] = 'Start date cannot be in the past.';
-        }
-        $healthNotes = trim((string) ($_POST['health_notes'] ?? ''));
-        if (($healthNotes !== '' && !preg_match('/^[A-Za-z, ]{1,150}$/', $healthNotes)) || strpos($healthNotes, '  ') !== false) {
-            $errors['health_notes'] = 'Health notes may contain letters, commas and spaces only.';
-        }
         if (($old['privacy_consent'] ?? '') !== '1') {
             $errors['privacy_consent'] = 'You must agree to the Privacy Notice to register.';
         }
@@ -185,18 +170,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (empty($errors)) {
-            $encryptedNotes = null;
-            $notesIv = null;
-            $notesTag = null;
-            if ($healthNotes !== '') {
-                $key = hash('sha256', HEALTH_NOTES_ENCRYPTION_KEY, true);
-                $notesIv = random_bytes(12);
-                $tag = '';
-                $encryptedNotes = openssl_encrypt($healthNotes, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $notesIv, $tag);
-                if ($encryptedNotes === false) throw new RuntimeException('Could not encrypt health notes.');
-                $notesIv = base64_encode($notesIv);
-                $notesTag = base64_encode($tag);
-            }
             $_SESSION['pending_registration'] = [
                 'id_number' => (string) $_POST['id_number'],
                 'first_name' => $firstName,
@@ -215,12 +188,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'username' => $username,
                 'password_hash' => password_hash($password, PASSWORD_DEFAULT),
                 'emergency_contact' => $contact,
-                'fitness_goal' => (string) $_POST['fitness_goal'],
-                'membership_plan' => (string) $_POST['membership_plan'],
-                'preferred_start_date' => $startDate,
-                'health_notes_encrypted' => $encryptedNotes !== null ? base64_encode($encryptedNotes) : null,
-                'health_notes_iv' => $notesIv,
-                'health_notes_tag' => $notesTag,
                 'questions' => $questionIds,
                 'answers' => $answerValues,
                 'privacy_consent_at' => (new DateTimeImmutable('now'))->format('Y-m-d H:i:s'),
@@ -251,8 +218,4 @@ for ($number = 1; $number <= 3; $number++) {
         'answer_error' => $errors['answer_' . $number] ?? '', 'answer' => $old['answer_' . $number] ?? ''],
         ['options' => options(SECURITY_QUESTION_BANK, (string) ($old['question_' . $number] ?? ''))]);
 }
-$goals = ['Weight Loss', 'Muscle Gain', 'Endurance', 'General Fitness'];
-$plans = ['Monthly', 'Quarterly', 'Annual'];
-$content = view('register', $values, ['question_fields' => $fields,
-    'goals' => options(array_combine($goals, $goals), $old['fitness_goal'] ?? ''),
-    'plans' => options(array_combine($plans, $plans), $old['membership_plan'] ?? '')]);
+$content = view('register', $values, ['question_fields' => $fields, 'password_rules' => passwordRulesView()]);

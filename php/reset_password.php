@@ -45,4 +45,4 @@ if ($post && formAllowed($grant['name'])) {
     }
     $pdo->commit();
 }
-$content = authView('reset_password', ['min' => PASSWORD_MIN, 'max' => PASSWORD_MAX]);
+$content = authView('reset_password', [], ['password_rules' => passwordRulesView()]);

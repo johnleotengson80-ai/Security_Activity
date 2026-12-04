@@ -1,0 +1,331 @@
+﻿IT 107 | GYMNASIUM RESERVATION MANUAL TEST GUIDE
+
+For a professor-requested change, search this file for "E. WHERE TO EDIT DURING A DEMO" below.
+
+START HERE
+
+1. In the XAMPP Control Panel, start Apache and MySQL. Open
+   http://localhost/Gym_Reservation_System/ in Chrome. Run the app through this URL.
+   index.php routes requests, html/ contains the forms, js/ controls browser feedback,
+   php/ handles validation and database writes, and settings.php defines the limits.
+2. Use a normal browser window for admin demoadmin. Use a separate browser profile
+   for Member A, and another for Member B. Tabs in one profile share a login.
+   Register the two test members with different unused IDs, usernames and email
+   addresses you control. Each needs an inbox for registration and login OTPs.
+   Record their recovery questions privately. Use fictitious profile details.
+3. Run A and B first, while accounts and your localhost IP are unlocked. In C,
+   run the lockout and IP tests last. A different browser profile still uses the
+   same IP. Leave ten minutes between batches of failed logins if needed.
+4. For each numbered test, write down PASS, FAIL or NOT TESTED, the actual result,
+   and the time. For booking tests also record the date, slot and group. Capture
+   evidence without passwords, OTPs, recovery answers, session cookies or CSRF tokens.
+   scripts/phase5/self_test_results.csv is a historical run, not your new results.
+5. All ?page= links below follow http://localhost/Gym_Reservation_System/.
+   To check an HTTP status, open Chrome DevTools > Network before loading the URL,
+   select the document request and read Status Code. Do not import database.sql or
+   demo.sql into the running app just to perform these tests.
+
+A. REGISTER AND SIGN IN
+
+A1. Open ?page=register. Type or paste Maria2 into First Name. Expect Maria and a
+    message about numbers. Try an invalid ID, a duplicate security question and
+    missing privacy consent. Submit. Expect field-specific errors and no account.
+    Files: html/register.html, js/register.js, php/register.php, html/privacy.html.
+A2. In Password type a, then !, then delete !. Expect the lowercase and symbol
+    boxes to check independently in green, then symbol to clear. Use 8–64 ASCII
+    characters with at least three character types. Change either password field
+    to cause a mismatch. Toggle each eye. Expect independent visibility and
+    unchanged values. Files: html/password_rules.html, js/auth.js, php/helpers.php.
+A3. Complete the form with a fresh ID such as 2026-8101, three different questions,
+    matching passwords, fresh CAPTCHA and consent. Open the email and verify the
+    registration OTP. Log in with your password, a fresh CAPTCHA and the NEW login
+    OTP. Expect member home. Repeat for Member B. In the admin profile log in as
+    demoadmin with its own email OTP. Expect Manage slots, All reservations and
+    Security dashboard. Files: php/register.php, php/otp.php, php/login.php,
+    php/auth_otp.php, php/codes.php, html/otp.html, index.php.
+A4. On a fresh OTP challenge, watch "didn't get the code? resend otp". Expect a
+    60-second wait; click the link after it activates. Only the replacement code
+    should verify. Check expiry separately in C8. Files: html/otp.html, js/auth.js,
+    php/codes.php. The configured resend limit is 3 per 15 minutes.
+A5. Optional email diagnosis from PowerShell in the project directory, replacing
+    the example address with your inbox. This command sends a real test email.
+    & 'C:\new xamp\php\php.exe' scripts/test_email.php your-address@example.com
+    Files: scripts/test_email.php, php/mailer.php.
+
+B. TEST THE ENTIRE GROUP RESERVATION AND CANCELLATION
+
+Use a future date you can recognize and a group such as Section A Volleyball.
+Refresh the other browser after each action. The booking pages do not live-refresh.
+
+ #   Who and what to do                           What you should see
+
+B1   Admin > Manage slots. Create 09:00–10:00     Slot appears as Available. An
+     and 10:00–11:00 on the same future date.     adjacent slot is allowed. Trying
+     Also try 09:30–10:30.                        the overlapping slot gives an error.
+B2   Member A > Bookings. Select that date.       Blank group is rejected. Submitting
+     Try a blank group, then enter your group     the group puts the booking in
+     and click Request reservation.              My reservations awaiting confirmation.
+B3   Member B > Bookings. Select the same date.   09:00 is held; B cannot request it.
+     Open My reservations in B's profile.         A's booking and cancel form are absent.
+B4   Admin > All reservations. Find A's group     Admin sees Confirm reservation.
+     at 09:00. Click Confirm reservation.         Refresh A's list: Confirmed.
+B5   Member A > My reservations. Click Request    Blank reason is rejected. A real
+     cancellation with no reason, then submit     reason changes the status to awaiting
+     "Team practice moved to Friday".             cancellation confirmation.
+B6   Member B checks 09:00 before admin review.   Slot is still held. Admin sees the
+     Admin opens All reservations again.          exact reason and Confirm cancellation.
+B7   Admin clicks Confirm cancellation. Refresh   A sees Cancelled with the reason.
+     A's reservations and B's booking board.      The active, future, unblocked 09:00
+                                                 slot is Available again.
+B8   Member B requests 09:00. Admin confirms.     B gets a separate request record.
+                                                 A's cancelled record and reason remain.
+B9   Repeat B2 on a different slot. Have A        Pending bookings can also enter
+     request cancellation BEFORE booking          cancellation review. Admin sees only
+     confirmation. Admin confirms cancellation.  Confirm cancellation for that request.
+B10  Admin blocks a fresh date with a future      Members cannot request that date.
+     slot, then reopens it. Deactivate and        Deactivated slots cannot be booked.
+     reactivate an individual slot.               Reopened active slots are bookable.
+B11  Use three free slots on one future date.     The third request is rejected. Pending
+     Have one organizer request all three.        requests, confirmed bookings and pending
+                                                 cancellations count toward the two-slot
+                                                 daily limit. A confirmed cancellation
+                                                 frees that organizer's allowance.
+B12  On a separate test date create a slot that   The owner can request cancellation up
+     starts later today, within two hours.        to the start time. After a slot starts,
+     Book as A, confirm as admin, then try B5.    a new cancellation request is unavailable.
+                                                 Check the after-start case on a past row.
+
+Files by job:
+  Admin publishes slots       html/manage_slots.html, php/gym_slots.php, php/gym_actions.php
+  Member requests a booking   html/group_booking.html, html/slots.html, php/gym_slots.php
+  Calendar status             php/schedule.php, html/schedule.html
+  Member requests cancellation html/request_cancellation.html, php/gym_reservations.php
+  Admin reviews both requests html/reservations.html, php/gym_reservations.php
+  Authorization and writes    php/gym.php, php/gym_actions.php
+  Schema and migration        database.sql, scripts/reservation_review.sql
+
+Optional database evidence: open http://localhost/phpmyadmin/, choose gym_reservation,
+then SQL. Run this read-only query after B2, B4, B5 and B7:
+  SELECT id, slot_id, group_name, status, cancellation_reason, cancelled_at
+  FROM reservations ORDER BY id DESC LIMIT 10;
+For the same reservation ID expect pending, confirmed, cancellation_requested,
+then cancelled. The final row has a cancellation timestamp. View only test data.
+
+C. HANDOUT SECTION 18 | ALL 20 ROWS IN PAGE-27 ORDER
+
+C1  Stored secrets. In phpMyAdmin inspect a test member's users.password_hash,
+    security_answers.answer_hash and otps.code_hash. Compare with the values you
+    used privately: each stored value should be a hash. Files: database.sql,
+    php/otp.php, php/codes.php. Record the encrypted-field clause separately:
+    Health Notes was removed, so the current app cannot demonstrate its encryption.
+C2  JavaScript disabled. Chrome DevTools > command menu (Ctrl+Shift+P) > Disable
+    JavaScript. Reload registration, enter a digit in First Name, a malformed ID,
+    and an invalid email; leave consent unchecked. Submit with a fresh CAPTCHA.
+    Expect server errors and no account. Re-enable JavaScript and reload.
+    Files: html/register.html, php/register.php.
+C3  Server lockout. On a dedicated member account, submit three wrong passwords,
+    each with a correct fresh CAPTCHA. During the 15-second wait, try the correct
+    credentials from a fresh browser session. Expect no OTP or member access until
+    the server wait expires. Files: php/login.php, php/auth.php, js/auth.js.
+C4  Alert email. After C3, open that member's inbox and Spam folder. Confirm the
+    failure count, Philippine timestamp, IP and browser are present. Record separately
+    whether mail arrived and whether the fields were correct.
+    Files: html/alert_email.html, php/auth.php, php/mailer.php.
+C5  Password alone. In a logged-out profile submit correct login details and stop
+    at Verify your log-in. Open ?page=member in a second tab of that same profile.
+    Expect redirect to login. Files: php/login.php, php/auth_otp.php, index.php.
+C6  Direct reset. In a fresh logged-out session open ?page=reset_password.
+    Expect redirect to Forgot Password. File: php/reset_password.php.
+C7  OTP attempts. Start a fresh login OTP. Submit a different six-digit code three
+    times, then try the original emailed code. Expect no authenticated session.
+    Files: php/codes.php, php/auth_otp.php.
+C8  OTP expiry. Obtain a fresh code, wait at least 5 minutes and 1 second without
+    resending, then submit it. Expect rejection. Files: php/codes.php, settings.php.
+C9  Username query handling. Use an unused name containing an apostrophe, such as
+    O'Brien, with a wrong password and correct CAPTCHA. Expect the generic login
+    error, no SQL error and no session. In php/auth.php and php/helpers.php trace
+    the username into a bound parameter. This is a benign input check, not an
+    execution of the handout's exact injection case.
+C10 Dashboard rendering. Use an inert text marker such as demo<sample> as the
+    username for one failed login. As admin open Security dashboard and filter the
+    activity log by that name. Expect the angle brackets visible literally. Inspect
+    the table cell: the marker is text. Files: js/dashboard.js, php/dashboard_data.php.
+    This checks escaping with inert text; record the exact handout script case as
+    untested if you only ran this version.
+C11 Required request fields. Submit the login form with an empty CAPTCHA; expect
+    browser validation. For the server-side missing-field test, use a local copy
+    of the login template in a disposable app with either the CAPTCHA input or
+    hidden csrf_token input omitted, one at a time. Submit otherwise valid test
+    credentials and confirm a rejection, no OTP and no session. Files: html/login.html,
+    php/auth.php (formAllowed), php/helpers.php (verifyCsrf).
+C12 Generic errors. Compare a known member with a wrong password against an unused,
+    valid-format username with the same wrong password. Use fresh CAPTCHAs outside a
+    lockout. Expect identical visible credential errors. File: php/login.php.
+C13 Password reuse. Start ?page=forgot while logged out. Enter the member username,
+    CAPTCHA, three answers with confirmations, then the reset email OTP. Try the
+    current password. Expect rejection; a new qualifying password should succeed.
+    Log in with the new one. Files: php/forgot.php, php/questions.php, php/auth_otp.php,
+    php/reset_password.php. Run this on a disposable member, not the demo admin.
+C14 Idle timeout. Sign in as a member and leave the page untouched for 15 minutes
+    plus a few seconds. Expect a warning at about 14 minutes, then login. Reopen
+    ?page=member and verify it remains protected. Files: js/auth.js, index.php.
+C15 Role separation. Signed in as a member, open ?page=dashboard. Expect HTTP 403
+    and Access denied. Also check ?page=all_reservations and ?page=manage_slots.
+    Files: php/dashboard.php, php/gym.php.
+C16 Logged-out dashboard data. Sign in as admin, log out, then open
+    ?page=dashboard_data. Expect HTTP 401 with a JSON error and no dashboard records.
+    Files: index.php, php/dashboard.php.
+C17 Monitor over HTTP. Open http://localhost/Gym_Reservation_System/scripts/monitor.php
+    in the browser. Expect HTTP 404. Then run the PowerShell command in D1 to check
+    its intended CLI entry point. File: scripts/monitor.php.
+C18 Append-only audit log. In Security dashboard inspect the activity table and
+    filters. Expect no edit/delete control. In scripts/app_grants.sql check SELECT
+    and INSERT for activity_log. For actual database evidence run SHOW GRANTS FOR
+    'gym_app'@'127.0.0.1'; in phpMyAdmin as DBA. Check broader grants too. The app
+    account should have no UPDATE or DELETE on activity_log. Never edit a real log
+    row to test this. Files: php/helpers.php, js/dashboard.js, scripts/app_grants.sql.
+C19 Git history. Open PowerShell in the project folder. Run
+      git log --all --full-history --name-only --pretty=format:
+    Inspect names for private configs, .env files and database exports. This command
+    checks filenames only. To check historical contents too, run a local secret
+    scanner over Git history with redaction enabled (for example, with Gitleaks
+    installed: gitleaks git --redact --log-opts="--all" .). Review findings locally,
+    including any real values disguised as samples. If a history scan wasn't run,
+    mark the content check untested. Files: .gitignore, config.sample.php and Git
+    history. Keep the private config outside htdocs.
+C20 Countdown tiers. Start with a clean test account and no recent IP failures.
+    Fail login 3 times, timing from the third failure until Log-in enables. Wait
+    out the lock; repeat for failures 6 and 9 without a successful login between
+    tiers. Expect 15, 30 and 60 seconds respectively. The Forgot Password link
+    should appear by failure 2. Use a correct CAPTCHA each time. Coordinate this
+    with C3 and C4 so you don't count those attempts twice.
+    Files: settings.php, php/auth.php, php/login.php, js/auth.js.
+
+D. MONITORING AND ADDITIONAL SECURITY CHECKS
+
+D1  In PowerShell:
+      Set-Location 'C:\new xamp\htdocs\Gym_Reservation_System'
+      & 'C:\new xamp\php\php.exe' scripts/monitor.php
+    Expect the 24-hour window, findings count and newly inserted flag count. Zero
+    findings is a valid smoke-test result; it does not demonstrate pattern detection.
+    For the pattern test, scripts/phase5/demo.sql contains fictional events. In a
+    separate test installation, import it once into its NEW gym_reservation_demo DB,
+    point that copy's private config to the demo DB with appropriate grants, and run
+    the monitor twice. Inspect the four pattern types and verify the second run
+    does not duplicate same-day flags. Files: scripts/monitor.php, php/monitoring.php.
+D2  As admin open Security dashboard. Check summary counts, hourly chart and counts
+    table, top IPs, flags and activity log. Filter by a test member and event, then
+    clear filters. Compare the visible activity with your own test times. Leave the
+    page open for one minute and watch its update time. Files: html/dashboard.html,
+    js/dashboard.js, php/dashboard_data.php.
+D3  IP limit (run last). On localhost, accumulate 10 counted failed logins in
+    10 minutes across your test accounts from the same IP, with valid CAPTCHAs.
+    Expect a 10-minute IP block that applies across accounts. Requests refused
+    during an existing lock may not count as new failures. Check the dashboard
+    from a previously authenticated admin session. Files: php/auth.php, settings.php.
+
+Record format: Test ID | PASS / FAIL / NOT TESTED / N/A | Actual result | Time | Evidence.
+Keep earlier test results separate from the results of this run.
+
+E. WHERE TO EDIT DURING A DEMO
+
+In VS Code, press Ctrl+P, enter the file path below, and press Enter. Then press
+Ctrl+F and search for the exact constant, function or element ID. Search names
+stay useful even if line numbers change. The test IDs refer to sections A–D.
+
+OTP | A3, A4, C5, C7, C8
+  Change how long a code works ...... settings.php > OTP_LIFETIME_SECONDS (300 seconds).
+  Change digits or wrong guesses ... settings.php > OTP_LENGTH (6), OTP_MAX_ATTEMPTS (3).
+  Change resend timing and limit ... settings.php > OTP_RESEND_COOLDOWN_SECONDS,
+                                     OTP_RESEND_MAX, OTP_RESEND_WINDOW_SECONDS.
+  Generate, hash, save and email ... php/codes.php > issueCode().
+  Check expiry, guesses, single use  php/codes.php > verifyCode().
+  Calculate resend wait ............ php/codes.php > codeWait().
+  Registration OTP ................. php/register.php issues it; php/otp.php verifies
+                                     it and creates the account.
+  Login OTP ........................ php/login.php checks the password and issues the
+                                     code; php/auth_otp.php verifies it and signs in.
+  Reset OTP ........................ php/questions.php issues it after the answers
+                                     match; php/auth_otp.php verifies it and creates
+                                     the short-lived password-reset grant.
+  Change what the user sees ........ html/otp.html for the input and resend link;
+                                     js/auth.js > resend_countdown for the countdown;
+                                     css/club.css > .otp-resend for spacing.
+  Change what the email says ....... html/otp_email.html. Delivery uses
+                                     php/mailer.php > sendSystemEmail().
+
+  Example: "Make the OTP expire after 2 minutes." In a demo copy, change
+  OTP_LIFETIME_SECONDS from 300 to 120. Save, request a NEW OTP, wait 121 seconds
+  and submit it (C8). Existing codes have an expiry already saved in the database.
+  This constant also sets the lifetime of the verified reset grant in
+  php/auth_otp.php. Restore 300 after the demonstration.
+
+SESSIONS | C5, C6, C14–C16
+  Start session / cookie settings .. php/bootstrap.php > session_start().
+  Establish a signed-in session .... php/auth_otp.php > LOGIN_SUCCESS. Immediately
+                                     below that, the app rotates the session ID and
+                                     sets logged_in, user_id, username, role and
+                                     last_activity after a successful login OTP.
+  Change the two timers ............ settings.php > IDLE_TIMEOUT_SECONDS (900)
+                                     and IDLE_WARNING_SECONDS (840). Both count
+                                     from last activity. 840 means 14 minutes
+                                     elapsed, not 14 minutes before logout.
+  Enforce inactivity on the server   index.php > last_activity. Each qualifying
+                                     request updates activity. Dashboard polling
+                                     is explicitly excluded from that update.
+  Change visible warning/redirect .. js/auth.js > [data-timeout]. Protected pages
+                                     pass the two settings via data-warning and
+                                     data-timeout. Keyboard or mouse movement by
+                                     itself does not send a new server request.
+  Log out and destroy the session .. index.php > logout; php/helpers.php >
+                                     endSession() clears session data and cookie.
+
+  Example: "Show the warning after 45 seconds and log out after 1 minute."
+  In a demo copy set IDLE_WARNING_SECONDS to 45 and IDLE_TIMEOUT_SECONDS to 60.
+  Save and log in again. Leave the member page untouched. At 45 seconds expect
+  the warning; after 60, open ?page=member and expect login (C14). Restore
+  840 and 900. Changing js/auth.js alone changes browser behavior only.
+
+OTHER COMMON PROFESSOR REQUESTS
+
+  Login locks and alert email (C3, C4, C20, D3)
+    settings.php > LOCKOUT_TIER_*, FAILED_LOGIN_ALERT_LINK_AFTER, IP_FAILURE_LIMIT,
+    IP_FAILURE_WINDOW_SECONDS, IP_BLOCK_SECONDS. php/auth.php > recordFailure(),
+    lockTier(), lockWait(), ipWait() enforce them. php/login.php controls when the
+    recovery link appears. js/auth.js > lock-countdown draws the timer.
+    html/alert_email.html contains the alert email wording.
+
+  Registration, password strength and reset (A1, A2, C2, C13)
+    php/register.php > nameError() and the POST validation block enforce the form.
+    js/register.js handles immediate name feedback. HTML labels are in html/register.html.
+    For password policy, start with settings.php > PASSWORD_MIN / PASSWORD_MAX and
+    php/helpers.php > passwordStrength(). Keep js/auth.js > updateRules() and
+    html/password_rules.html aligned with the server. php/reset_password.php
+    enforces reuse against PASSWORD_HISTORY_LIMIT. For username length changes,
+    also inspect the registration regex and messages in php/register.php and js/register.js.
+
+  CAPTCHA, CSRF and audit records (C1, C9–C12, C18, C19)
+    php/captcha.php generates CAPTCHA images. php/auth.php > formAllowed() checks
+    CAPTCHA and CSRF for authentication; php/register.php checks registration.
+    php/helpers.php > csrfToken(), verifyCsrf(), query(), logActivity().
+    js/dashboard.js > rows() renders audit text. database.sql defines storage;
+    scripts/app_grants.sql defines DB privileges. .gitignore and config.sample.php
+    are the first files to inspect for the secret-handling test.
+
+  Booking and cancellation (B1–B12)
+    settings.php > MAX_DAILY_BOOKINGS sets the daily organizer limit.
+    php/gym_actions.php > saveSlot() handles slot overlap; bookSlot() creates a
+    pending request; VENUE_HOLD determines which overlapping requests hold a slot.
+    requestCancellation() checks owner, start time and reason.
+    confirmReservationAction() confirms a booking or releases a cancelled hold.
+    php/gym.php > $allowed maps actions to routes and checks the admin role.
+    php/gym_reservations.php builds the actions users see; html/request_cancellation.html
+    is the reason field. If changing its maximum length, also check the PHP validator
+    and reservations.cancellation_reason in the database schema.
+
+  Dashboard and monitoring (C15–C18, D1–D3)
+    php/dashboard.php checks admin access. php/dashboard_data.php > dashboardData()
+    builds the numbers. html/dashboard.html defines the layout; js/dashboard.js
+    renders charts, rows and filters. settings.php > DASHBOARD_REFRESH_SECONDS sets
+    refresh frequency. php/monitoring.php > monitoringFindings() defines detection
+    rules; scripts/monitor.php is the terminal entry point.

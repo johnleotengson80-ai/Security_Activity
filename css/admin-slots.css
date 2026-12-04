@@ -1,0 +1,554 @@
+/* ==========================================
+   GYMNASIUM RESERVATION
+   ADMIN SLOT MANAGEMENT v1.0
+   ========================================== */
+
+.admin-slots {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto 48px;
+    padding: 32px clamp(16px, 3vw, 48px);
+    color: var(--ink);
+}
+
+/* PAGE HEADING */
+
+.admin-slots-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.admin-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.admin-slots .admin-slots-heading h1 {
+    margin: 0 0 8px;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -.045em;
+}
+
+.admin-slots-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.admin-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ==========================================
+   WEEKLY STATISTICS
+   ========================================== */
+
+.admin-slot-statistics {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-slots .stat-total {
+    --stat-color: #064e3b;
+    --stat-bg: #d1fae5;
+}
+
+.admin-slots .stat-available {
+    --stat-color: #15803d;
+    --stat-bg: #dcfce7;
+}
+
+.admin-slots .stat-reserved {
+    --stat-color: #4338ca;
+    --stat-bg: #eef2ff;
+}
+
+.admin-slots .stat-closed {
+    --stat-color: #475569;
+    --stat-bg: #f1f5f9;
+}
+
+.admin-stat-icon,
+.slot-editor-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: var(--stat-bg, var(--accent-soft));
+    color: var(--stat-color, var(--primary));
+    border-radius: 11px;
+}
+
+.admin-stat-icon svg,
+.slot-editor-icon svg,
+.guideline-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-stat > strong {
+    margin-top: 18px;
+    color: var(--stat-color);
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-stat > span {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-stat-note {
+    margin: 12px 0 28px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==========================================
+   SLOT EDITOR
+   ========================================== */
+
+.admin-slots #slot-form {
+    margin: 0 0 32px;
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 24px;
+}
+
+.slot-editor-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.slot-editor-heading .admin-eyebrow {
+    margin-bottom: 5px;
+    font-size: 10px;
+}
+
+.admin-slots .slot-editor-heading h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+.slot-editor-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-slots #slot-editor {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.3fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+    align-items: start;
+    gap: 18px;
+    margin: 0;
+    padding: 24px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+#slot-editor .field {
+    min-width: 0;
+    gap: 8px;
+}
+
+#slot-editor label {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+#slot-editor input:not([type="hidden"]) {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--field-edge);
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.slot-editor-actions {
+    padding-top: 29px;
+}
+
+.admin-slots #slot-editor button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: #ffffff;
+    border: 0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.admin-slots #slot-editor button:hover {
+    background: var(--primary-hover);
+}
+
+.admin-slots .slot-cancel-edit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 18px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* ==========================================
+   CALENDAR HEADING
+   ========================================== */
+
+.admin-calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.admin-calendar-heading h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.admin-calendar-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ==========================================
+   ADMINISTRATIVE SLOT ACTIONS
+   ========================================== */
+
+.admin-slots .agenda-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.admin-slots .agenda-actions > .gym-action {
+    flex: 1;
+    margin: 0;
+}
+
+.admin-slots .agenda-actions .slot-edit-button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 12px;
+    background: #ffffff;
+    color: var(--primary);
+    border: 1px solid var(--field-edge);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.admin-slots .agenda-actions .slot-edit-button:hover {
+    background: var(--soft);
+}
+
+.admin-slots button[name="action"][value="close_slot"] {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.admin-slots button[name="action"][value="close_slot"]:hover {
+    background: #fee2e2;
+}
+
+.admin-slots button[name="action"][value="open_slot"] {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.admin-slots button[name="action"][value="open_slot"]:hover {
+    background: #bbf7d0;
+}
+
+/* ==========================================
+   DATE FILTER
+   ========================================== */
+
+.gym .schedule-board .slot-date-filter {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0 12px;
+    padding: 16px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.slot-date-filter label {
+    width: 100%;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.slot-date-filter input[type="date"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--field-edge);
+    border-radius: 8px;
+}
+
+.gym .slot-date-filter button {
+    width: 100%;
+    min-height: 42px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+/* DATE BLOCKING */
+
+.admin-slots button[name="action"][value="block_date"] {
+    width: 100%;
+    min-height: 44px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+.admin-slots button[name="action"][value="block_date"]:hover {
+    background: #fee2e2;
+}
+
+.admin-slots button[name="action"][value="unblock_date"] {
+    width: 100%;
+    min-height: 44px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+.admin-slots button[name="action"][value="unblock_date"]:hover {
+    background: #bbf7d0;
+}
+
+/* ==========================================
+   NOTICES AND ERRORS
+   ========================================== */
+
+.admin-slots .gym-notice:not(:empty) {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.admin-slots .admin-error:not(:empty) {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.admin-slots #idle-warning:not(:empty) {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   ADMIN GUIDELINES
+   ========================================== */
+
+.admin-schedule-guidelines {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 20px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+}
+
+.guideline-icon {
+    flex-shrink: 0;
+    color: #92400e;
+}
+
+.admin-schedule-guidelines h3 {
+    margin: 0 0 8px;
+    color: #92400e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-schedule-guidelines p {
+    margin: 6px 0 0;
+    color: #78350f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .admin-slots #slot-editor {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .slot-editor-actions {
+        grid-column: 1 / -1;
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .admin-slot-statistics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .admin-slots-heading {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-slots {
+        padding: 24px 12px;
+    }
+
+    .admin-slots-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .admin-heading-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-stat {
+        padding: 16px;
+    }
+
+    .admin-stat > strong {
+        font-size: 28px;
+    }
+
+    .admin-stat > span {
+        font-size: 12px;
+    }
+
+    .admin-slots #slot-form {
+        padding: 18px;
+    }
+
+    .admin-slots #slot-editor {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .slot-editor-heading {
+        align-items: flex-start;
+    }
+
+    .admin-calendar-heading h2 {
+        font-size: 20px;
+    }
+
+    .admin-schedule-guidelines {
+        padding: 16px;
+    }
+}

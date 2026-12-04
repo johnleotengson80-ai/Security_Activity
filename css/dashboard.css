@@ -1,36 +1,36 @@
 .dashboard {
     max-width: 88rem;
-    color: #192e3b;
+    color: var(--ink);
     line-height: 1.5;
     margin: 2.5rem auto;
     font-variant-numeric: tabular-nums;
 }
 .dashboard h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin: 0; }
 .dashboard h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
-.dashboard p { color: #40596a; margin: .25rem 0 1.2rem; }
+.dashboard p { color: var(--muted); margin: .25rem 0 1.2rem; }
 .dashboard #idle-warning:empty, .dashboard #filter-error:empty { display: none; }
 .dashboard .metrics, .dashboard-grid { display: grid; gap: .8rem; }
 .dashboard .metrics { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-.metrics div { background: #183b4b; color: white; padding: 1rem; border-radius: .4rem; }
+.metrics div { background: white; border: 1px solid var(--line); color: var(--ink); padding: 1rem; border-radius: 12px; }
 .metrics dt { font-size: .9rem; }
 .metrics dd { font-size: 2rem; font-weight: bold; margin: .4rem 0 0; }
 .dashboard-grid { grid-template-columns: 3fr 2fr; }
-.dashboard .panel { min-width: 0; border: 1px solid #bacad1; padding: 1rem; border-radius: .5rem; margin: 1rem 0; }
+.dashboard .panel { min-width: 0; border: 1px solid var(--line); padding: 1rem; background: white; border-radius: 14px; margin: 1rem 0; }
 .dashboard .plot { position: relative; height: 14rem; }
 .dashboard canvas { max-width: 100%; }
 .dashboard summary { cursor: pointer; padding: .75rem 0; }
 .dashboard table { border-collapse: collapse; width: 100%; font-size: .92rem; }
-.dashboard th, .dashboard td { padding: .65rem; border-bottom: 1px solid #d8e1e5; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.dashboard th { background: #edf3f5; color: #284653; }
+.dashboard th, .dashboard td { padding: .65rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.dashboard th { background: #f6f5f2; color: var(--ink); }
 .dashboard .table-scroll { overflow-x: auto; }
 .dashboard #events td:first-child { min-width: 7rem; }
 .dashboard #events td:nth-child(6) { max-width: 22rem; }
 .dashboard form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 1rem 0; }
 .dashboard label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
 .dashboard input, .dashboard select, .dashboard button { min-height: 44px; min-width: 0; max-width: 100%; font: inherit; }
-.dashboard button { cursor: pointer; border: 1px solid #40596a; border-radius: .3rem; background: white; }
-.dashboard button:first-of-type { color: white; background: #183b4b; }
-.dashboard :focus-visible { outline: 3px solid #0075a2; outline-offset: 2px; }
+.dashboard button { cursor: pointer; border: 1px solid var(--muted); border-radius: 8px; background: white; color: var(--ink); }
+.dashboard button:first-of-type { color: white; background: var(--ink); }
+.dashboard :focus-visible { outline: 3px solid #b34400; outline-offset: 2px; }
 .dashboard p.error { color: #a01c27; }
 @media (max-width: 50rem) {
     .dashboard-grid { display: block; }

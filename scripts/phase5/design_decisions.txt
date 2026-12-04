@@ -38,14 +38,11 @@ The session identifies a specific challenge and purpose. The server checks its h
 When does a user become signed in?
 A PHP session can already hold the CAPTCHA, CSRF token and an unfinished log-in. Only successful verification of the log-in OTP sets logged_in and regenerates the session ID. Protected routes check that state. The idle limit is fifteen minutes, and polling the dashboard does not extend it.
 
-Why encrypt health notes?
-The owner must be able to read the original text. I use AES-256-GCM with a fresh random IV and keep the authentication tag alongside the ciphertext. The application reads its key from private configuration. Keeping that key is essential for reading existing notes.
-
 How does the admin dashboard help?
 The web account appends audit events under restricted grants. The read-only dashboard checks the administrator's database role on both the page and JSON requests. The CLI monitor groups events in the last 24 hours; a unique key prevents repeated flags for the same pattern, target and day. A flag is something for the administrator to investigate.
 
 How do I prevent overbooking?
-The server serializes schedule writes, locks the slot and checks capacity and the member's daily count inside a transaction. A unique user-and-slot key prevents duplicate reservation rows. I keep this write queue short because this is a small gym. Members may cancel up to two hours before the start. Blocking a date closes new bookings while preserving existing confirmations.
+Schedule writes share a lock. Pending requests, confirmed bookings and cancellation requests hold the entire gymnasium during overlapping times and count toward the organizer's daily limit. Members can request cancellation with a reason before the start. An administrator confirms bookings and cancellations. Confirming a cancellation releases the hold and keeps the cancellation reason in the reservation history.
 
 What would I show if asked about the ID number?
 The displayed ID number has its own unique constraint. The implemented schema uses a numeric primary key for foreign keys. The proposal calls the displayed ID number the primary key; I would identify this implementation difference during the demo.

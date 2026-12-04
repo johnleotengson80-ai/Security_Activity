@@ -1,9 +1,94 @@
-<main class="form-page">
-    <h1>Answer your security questions</h1>
+<main class="form-page auth-page auth-wide">
+
+    <div class="auth-heading">
+
+        <div class="auth-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+        </div>
+
+        <span class="auth-eyebrow">
+            IDENTITY VERIFICATION
+        </span>
+
+        <h1>Verify your identity</h1>
+
+        <p>
+            Select and answer one of your registered
+            security questions to recover your account.
+        </p>
+
+    </div>
+
     <form method="post" action="?page=questions">
-        <input type="hidden" name="csrf_token" value="{{csrf}}">
-        {{fields}}
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{csrf}}">
+
         <span class="error">{{error_form}}</span>
-        <button>Verify answers</button>
+
+        <div class="field">
+
+            <label for="question_number">
+                Security question
+                <span class="required">*</span>
+            </label>
+
+            <select name="question_number"
+                    id="question_number"
+                    required>
+
+                <option value="">
+                    Select a security question
+                </option>
+
+                {{options}}
+
+            </select>
+
+            <span class="error">{{error_question}}</span>
+
+        </div>
+
+        {{fields}}
+
+        <div class="field">
+
+            <label for="captcha">
+                Security verification
+                <span class="required">*</span>
+            </label>
+
+            <div class="auth-captcha">
+                <img src="?page=captcha"
+                     alt="Six digits to enter below">
+            </div>
+
+            <input
+                id="captcha"
+                name="captcha"
+                placeholder="Enter the six digits"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="off"
+                required>
+
+            <span class="error">{{error_captcha}}</span>
+
+        </div>
+
+        <button type="submit" class="auth-submit">
+            Verify answer &rarr;
+        </button>
+
     </form>
+
+    <a class="auth-back" href="?page=login">
+        &larr; Back to login
+    </a>
+
 </main>

@@ -18,3 +18,8 @@ function options(array $choices, string $selected = ''): string
     }
     return $html;
 }
+
+function passwordRulesView(): string
+{
+    return view('password_rules', ['min' => PASSWORD_MIN, 'max' => PASSWORD_MAX]);
+}

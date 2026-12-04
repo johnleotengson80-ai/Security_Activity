@@ -1,0 +1,52 @@
+<details class="cancellation-panel">
+
+    <summary>
+        Request cancellation
+    </summary>
+
+    <form method="post"
+          class="gym-action cancellation-form">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{csrf}}">
+
+        <input
+            type="hidden"
+            name="id"
+            value="{{id}}">
+
+        <label>
+
+            Cancellation reason
+            <span class="required">*</span>
+
+            <textarea
+                name="reason"
+                maxlength="500"
+                rows="4"
+                required
+                placeholder="Explain why your group needs to cancel...">{{reason}}</textarea>
+
+        </label>
+
+        <small class="cancellation-help">
+            Maximum 500 characters.
+            Your reservation remains on hold until
+            the administrator approves your request.
+        </small>
+
+        <button
+            type="submit"
+            name="action"
+            value="request_cancellation"
+            class="cancel-reservation-button">
+
+            Submit cancellation request
+
+        </button>
+
+    </form>
+
+</details>

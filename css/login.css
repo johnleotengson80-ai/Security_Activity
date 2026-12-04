@@ -1,0 +1,519 @@
+/* ==========================================
+   GYMNASIUM RESERVATION
+   PHOTOGRAPHIC LOGIN PAGE
+   ========================================== */
+
+body:has(.login-page) {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #13795b,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            #0d624b,
+            transparent 50%
+        ),
+        #042e25;
+}
+
+/* Header */
+
+body:has(.login-page) .app-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+body:has(.login-page) .brand {
+    color: #ffffff;
+}
+
+body:has(.login-page) .account a {
+    background: rgba(255, 255, 255, .08);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .2);
+}
+
+/* Main login container */
+
+main.form-page.login-page {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    width: min(1120px, calc(100% - 48px));
+    max-width: 1120px;
+
+    margin: 40px auto;
+    padding: 0;
+
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 32px 80px rgba(0, 0, 0, .24);
+}
+
+/* ==========================================
+   PHOTOGRAPHIC HERO
+   ========================================== */
+
+.login-hero {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 720px;
+    padding: 44px;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(2, 31, 23, .75),
+            rgba(2, 31, 23, .2) 38%,
+            rgba(2, 31, 23, .94)
+        ),
+        url("../images/gym-hero.webp")
+        center / cover no-repeat,
+        #064e3b;
+}
+
+.hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+}
+
+.hero-brand-mark {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 14px;
+
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.hero-content {
+    margin-top: auto;
+    padding-block: 60px 44px;
+}
+
+.hero-eyebrow {
+    display: block;
+    margin-bottom: 18px;
+
+    color: #a7f3d0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+.hero-content h2 {
+    margin: 0;
+
+    color: #ffffff;
+    font-size: clamp(42px, 4.5vw, 66px);
+    font-weight: 750;
+    line-height: 1.03;
+    letter-spacing: -.055em;
+}
+
+.hero-accent {
+    width: 64px;
+    height: 5px;
+
+    margin: 24px 0;
+    background: #34d399;
+    border-radius: 10px;
+}
+
+.hero-content p {
+    margin: 0;
+    color: #d1fae5;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+    padding-top: 24px;
+
+    border-top: 1px solid rgba(255, 255, 255, .2);
+
+    font-size: 12px;
+    font-weight: 500;
+    color: #d1fae5;
+}
+
+.hero-features span {
+    text-align: center;
+}
+
+/* ==========================================
+   LOGIN FORM
+   ========================================== */
+
+.login-fields {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    padding: clamp(28px, 4vw, 56px);
+}
+
+.login-heading {
+    margin-bottom: 24px;
+}
+
+.login-eyebrow {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 16px;
+
+    background: #e6f5ed;
+    color: #064e3b;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .1em;
+}
+
+.login-fields .login-heading h1 {
+    margin: 0 0 10px;
+
+    color: #102c23;
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.15;
+}
+
+.login-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.login-fields form {
+    display: grid;
+    gap: 20px;
+}
+
+.login-fields .field {
+    gap: 8px;
+}
+
+.login-fields label {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.login-fields input:not([type="hidden"]) {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+
+    border: 1px solid #b8c8bf;
+    border-radius: 9px;
+
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.login-fields input:focus {
+    border-color: #059669;
+}
+
+.login-fields .password-entry input {
+    padding-right: 50px;
+}
+
+/* ==========================================
+   CAPTCHA
+   ========================================== */
+
+.captcha-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+    min-height: 64px;
+
+    background: #f0f6f3;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+}
+
+.login-fields .captcha-preview img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#captcha {
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+#captcha::placeholder {
+    letter-spacing: normal;
+}
+
+/* ==========================================
+   LOGIN ATTEMPTS
+   ========================================== */
+
+.login-fields .login-attempts {
+    padding: 12px 16px;
+    margin: 0;
+
+    background: #e7f6ed;
+    border: 1px solid #c8e8d5;
+    border-radius: 9px;
+
+    color: #065f46;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.login-fields .login-attempts[data-remaining="2"] {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.login-fields .login-attempts[data-remaining="1"],
+.login-fields .login-attempts[data-remaining="0"] {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* ==========================================
+   PRIMARY BUTTON
+   ========================================== */
+
+.login-fields #login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px 20px;
+
+    color: #ffffff;
+    background: #064e3b;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.login-fields #login-button:hover:not(:disabled) {
+    background: #043d2e;
+
+    box-shadow:
+        0 6px 16px rgba(6, 78, 59, .18);
+}
+
+#login-button span:last-child {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.login-fields #login-button:disabled {
+    background: #e1e8e4;
+    color: #62736b;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ==========================================
+   ACCOUNT LINKS AND FEEDBACK
+   ========================================== */
+
+.login-account-links {
+    display: grid;
+    gap: 12px;
+
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--line);
+
+    text-align: center;
+}
+
+.login-account-links p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.login-account-links a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.login-account-links a[aria-disabled="true"] {
+    color: var(--muted);
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.login-notice:not(:empty) {
+    padding: 12px 16px;
+
+    background: var(--success-soft);
+    color: var(--success);
+
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.login-fields #lock-countdown {
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.login-security-note {
+    margin-top: 20px;
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Footer */
+
+body:has(.login-page) footer {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .12);
+    color: #b8d6ca;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .login-hero {
+        padding: 32px;
+    }
+
+    .login-fields {
+        padding: 32px;
+    }
+
+    .hero-features {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    main.form-page.login-page {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(540px, calc(100% - 24px));
+
+        margin: 20px auto;
+        border-radius: 18px;
+    }
+
+    .login-hero {
+        min-height: 240px;
+        padding: 24px;
+
+        background-position: center 45%;
+    }
+
+    .hero-brand {
+        font-size: 15px;
+    }
+
+    .hero-brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    .hero-content {
+        padding: 32px 0 0;
+    }
+
+    .hero-content h2 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-eyebrow,
+    .hero-accent,
+    .hero-features {
+        display: none;
+    }
+
+    .login-fields {
+        padding: 28px 24px;
+    }
+
+    .login-fields form {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .login-fields {
+        padding: 22px 18px;
+    }
+
+    .hero-content h2 {
+        font-size: 30px;
+    }
+
+    .login-fields input:not([type="hidden"]) {
+        font-size: 16px;
+    }
+}

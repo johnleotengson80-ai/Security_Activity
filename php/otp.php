@@ -36,10 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'INSERT INTO users
                      (id_number, first_name, middle_name, family_name, name_extension, birthdate, age,
                       purok_street, barangay, municipality_city, province, country, zip_code,
-                      email, username, password_hash, emergency_contact, fitness_goal, membership_plan,
-                      preferred_start_date, health_notes_encrypted, health_notes_iv, health_notes_tag,
-                       privacy_consent_at, email_verified)
-                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
+                      email, username, password_hash, emergency_contact, privacy_consent_at, email_verified)
+                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
                 );
                 $statement->execute([
                     $pending['id_number'], $pending['first_name'], $pending['middle_name'], $pending['family_name'],
@@ -47,9 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pending['purok_street'], $pending['barangay'], $pending['municipality_city'],
                     $pending['province'], $pending['country'], $pending['zip_code'],
                     $pending['email'], $pending['username'], $pending['password_hash'],
-                    $pending['emergency_contact'], $pending['fitness_goal'], $pending['membership_plan'],
-                    $pending['preferred_start_date'], $pending['health_notes_encrypted'],
-                    $pending['health_notes_iv'], $pending['health_notes_tag'], $pending['privacy_consent_at'],
+                    $pending['emergency_contact'], $pending['privacy_consent_at'],
                 ]);
                 $userId = (int) $pdo->lastInsertId();
                 $answerStatement = $pdo->prepare(

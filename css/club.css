@@ -1,0 +1,122 @@
+/* Hallmark v2.0.0 | redesign: full | scope: app | theme: brand | signature: the weekly gym timetable */
+/* Critique: flatten the calendar grid, give time the strongest weight, and group registration by task. */
+:root {
+    --paper: #f5f4ef;
+    --ink: #22241e;
+    --muted: #595c52;
+    --line: #d9d9cf;
+    --surface: #fffefa;
+    --soft: #efefe7;
+    --orange: #fc803f;
+    --mark: #aa4215;
+    --field-edge: #86887c;
+    --on-ink: #fffefa;
+    --court-line: #7b3923;
+    --club-font: "DM Sans", Arial, sans-serif;
+    --measure: 1440px;
+}
+html, body { overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.5 var(--club-font); }
+h1, h2 { text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+:focus-visible, .gym :focus-visible, .dashboard :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.app-header, .workspace { max-width: var(--measure); }
+.app-header { min-height: 74px; padding-block: 12px; }
+.app-header nav { gap: 4px; align-items: center; }
+.app-header nav a { font-size: 14px; border: 0; padding: 8px 16px; border-radius: 6px; }
+.app-header nav a:hover, .app-header nav a[aria-current="page"] { background: var(--soft); }
+.app-header nav a[aria-current="page"] { box-shadow: inset 0 -2px var(--mark); }
+.app-header .account :is(a,button) { background: var(--surface); }
+.workspace { margin-block: 0 48px; }
+.page-heading { margin-block: 32px 24px; }
+.page-heading h1, .gym .page-heading h1 { font-size: 36px; font-weight: 620; letter-spacing: -.05em; }
+button:disabled { cursor: not-allowed; color: var(--muted); background: var(--soft); }
+button:not(:disabled):active, .btn:active { transform: translateY(1px); }
+input:not([type="checkbox"],[type="hidden"]), select, textarea {
+    background: var(--surface); color: var(--ink); border-color: var(--field-edge); border-radius: 6px; min-height: 44px;
+}
+.form-page label { font-size: 14px; font-weight: 600; }
+.form-page .field { align-content: start; }
+.form-page h1 { margin: 0 0 20px; font-size: 34px; line-height: 1.15; letter-spacing: -.05em; }
+.form-page button[type="submit"], .form-page form > button { min-height: 44px; font-weight: 650; background: var(--ink); color: var(--on-ink); border: 0; }
+.form-page .error:empty, .login-fields p:empty { display: none; }
+main.form-page.login-page {
+    display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); max-width: 1016px;
+    width: calc(100% - 48px); padding: 0; overflow: hidden; margin: clamp(24px,6vh,72px) auto;
+    border-radius: 16px; background: var(--surface);
+}
+.login-print { position: relative; isolation: isolate; overflow: hidden; background: var(--orange); display: flex; align-items: end; }
+.login-print span { position: relative; padding: 40px; font-size: clamp(44px,5.4vw,80px); line-height: .91; font-weight: 700; letter-spacing: -.078em; }
+.login-print .court { position: absolute; inset: -15% -2% 28% -28%; background: var(--orange); transform: rotate(-16deg); }
+.court { background: var(--orange); }
+.court i { inset: 13% -15%; transform: none; border-color: var(--court-line); border-width: 2px; border-radius: 2px; }
+.court i::before, .court i::after { border-color: var(--court-line); border-width: 2px; }
+.login-fields { padding: clamp(24px,4vw,52px); }
+.login-fields form { gap: 16px; }
+.login-fields form .field img { max-width: 100%; border-radius: 4px; }
+.login-fields > p:last-of-type, .login-fields > p:has(#register-link) { font-size: 14px; }
+main.form-page.registration { width: min(912px,calc(100% - 32px)); max-width: 912px; background: var(--surface); }
+.registration .form-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 24px; border-top: 1px solid var(--line); padding: 20px 0 12px; min-width: 0; }
+.form-group > h2 { grid-column: 1 / -1; margin: 0 0 4px; font-size: 20px; }
+.form-group input:not([type=checkbox]), .form-group select { width: 100%; }
+.form-group > fieldset { min-width: 0; }
+.questions-group > fieldset, .form-group:last-of-type > .field { grid-column: 1 / -1; }
+.form-group .field:has(.password-rules) { grid-row: span 2; }
+.registration form > button { justify-self: start; min-width: 150px; }
+.board, .gym .board { background: var(--surface); border-radius: 14px; }
+.board-bar { justify-content: space-between; padding: 16px 20px; }
+.board-bar > strong { font-size: 20px; letter-spacing: -.035em; }
+.zone { background: transparent; }
+.board-body { grid-template-columns: minmax(272px,23%) minmax(0,1fr); }
+.schedule-side { margin: 0; padding: 20px 16px; background: var(--soft); border: 0; border-radius: 0; align-self: stretch; }
+.agenda, .agenda-heading, .month-strip { border: 0; background: transparent; }
+.agenda-heading { padding-inline: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.agenda { margin: 0; border-radius: 0; }
+.agenda-item { padding: 12px 0; }
+.day-strip [aria-current="date"] { background: var(--ink); color: var(--on-ink); }
+.grid-scroll { padding: 0; }
+.week-grid { gap: 0; grid-template-columns: 58px repeat(7,minmax(88px,1fr)); }
+.clock-head, .col-head { padding-block: 12px; background: var(--surface); }
+.hour, .time-cell, .clock-head, .col-head { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+.time-cell { padding: 4px; min-height: 76px; border-left: 1px solid var(--line); }
+.time-cell:empty { background: var(--surface); }
+.gym .slot-card { min-height: 66px; padding: 8px 8px; }
+.col-head[aria-current="date"] { background: var(--soft); color: var(--ink); box-shadow: inset 0 -3px var(--orange); }
+.reservation-columns { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 24px; align-items: start; }
+.gym .reservation-panel { border-radius: 10px; }
+.metrics div { border: 0; border-left: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+.dashboard .metrics { gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.metrics dd { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+    .app-header { gap: 8px; }
+    .app-header nav { justify-content: start; }
+    .board-body, .reservation-columns { grid-template-columns: minmax(0,1fr); }
+    main.form-page.login-page { grid-template-columns: minmax(0,1fr); width: min(540px,calc(100% - 24px)); margin-block: 20px; }
+    .login-print { min-height: 90px; }
+    .login-print span { font-size: 28px; padding: 16px 24px; }
+    .login-print .court { inset: -90% -10% -60% 52%; }
+    .login-fields { padding: 24px; }
+    .registration .form-group { grid-template-columns: minmax(0,1fr); }
+    .page-heading h1, .gym .page-heading h1 { font-size: 30px; }
+}
+
+.registration .honeypot {
+    left: auto; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.form-page fieldset { min-width: 0; padding: 12px 16px; }
+.form-page legend { padding: 4px 8px; }
+
+.agenda-actions .gym-action:has([name="group_name"]) { display: grid; gap: 8px; width: 100%; min-width: 0; }
+.agenda-actions [name="group_name"] { display: block; width: 100%; margin-top: 4px; }
+
+.form-page .otp-resend { margin-top: 24px; gap: 4px; }
+.otp-resend p { margin: 0; }
+.otp-resend a, .otp-resend .resend-fallback {
+    color: var(--mark); text-decoration: underline; text-underline-offset: .18em;
+}
+.otp-resend a[aria-disabled="true"], #resend_countdown { color: var(--muted); }
+.form-page .otp-resend .resend-fallback {
+    padding: 0; min-height: 0; border: 0; background: transparent; color: var(--mark); font: inherit;
+}
+
+.reservations form:has(textarea[name="reason"]) { display: grid; gap: 8px; max-width: 100%; }
+.reservations textarea[name="reason"] { display: block; width: 100%; margin-top: 4px; resize: vertical; }

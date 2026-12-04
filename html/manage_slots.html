@@ -1,39 +1,346 @@
-<main class="gym" data-warning="{{warning}}" data-timeout="{{timeout}}">
-    <h1>Manage time slots</h1>
-    <p>Blocking a date or deactivating a slot closes it to new bookings. Existing reservations stay confirmed.</p>
+<main class="gym workspace admin-slots"
+      data-warning="{{warning}}"
+      data-timeout="{{timeout}}">
+
     <p id="idle-warning" role="status"></p>
-    <p class="gym-notice" role="status">{{notice}}</p>
-    <p class="error" role="alert">{{error}}</p>
-    <section>
-        <h2>Daily schedule</h2>
-        {{date_filter}}
-        <p role="status">{{date_status}}</p>
-        {{close_date}}
-        <ul class="gym-list">{{rows}}</ul>
-        <p>{{empty}}</p>
-    </section>
-    <section id="slot-form">
-        <h2>{{form_title}}</h2>
-        <form method="post" class="gym-fields" id="slot-editor">
-            <input type="hidden" name="csrf_token" value="{{csrf}}">
-            <input type="hidden" name="action" value="{{action}}">
-            <input type="hidden" name="id" value="{{id}}">
-            <label>Date <span class="required">*</span>
-                <input type="date" name="slot_date" value="{{slot_date}}" min="{{today}}" required>
-                <span class="error">{{slot_date_error}}</span></label>
-            <label>Start time <span class="required">*</span>
-                <input type="time" name="start_time" value="{{start_time}}" required>
-                <span class="error">{{start_time_error}}</span></label>
-            <label>End time <span class="required">*</span>
-                <input type="time" name="end_time" value="{{end_time}}" required>
-                <span class="error">{{end_time_error}}</span></label>
-            <label>Capacity <span class="required">*</span>
-                <input type="number" name="capacity" value="{{capacity}}" min="1" max="65535" required>
-                <span class="error">{{capacity_error}}</span></label>
-            <button type="submit">{{form_title}}</button>
+
+    <!-- PAGE HEADING -->
+
+    <div class="admin-slots-heading">
+
+        <div>
+
+            <span class="admin-eyebrow">
+                ADMINISTRATION
+            </span>
+
+            <h1>Manage time slots</h1>
+
+            <p>
+                Manage gymnasium availability and
+                booking schedules.
+            </p>
+
+        </div>
+
+        <div class="admin-heading-actions">
+
+            <a class="btn"
+               href="?page=all_reservations">
+
+                All reservations
+
+            </a>
+
+            <a class="btn primary"
+               href="#slot-form">
+
+                + Create or edit slot
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- SYSTEM FEEDBACK -->
+
+    <p class="gym-notice"
+       role="status">{{notice}}</p>
+
+    <p class="error admin-error"
+       role="alert">{{error}}</p>
+
+    <p class="error admin-error">
+        {{date_error}}
+    </p>
+
+    <!-- WEEKLY STATISTICS -->
+
+    <div class="admin-slot-statistics">
+
+        <article class="admin-stat stat-total">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <rect x="3" y="5"
+                          width="18" height="16" rx="2"/>
+
+                    <path d="M8 3v4M16 3v4M3 10h18"/>
+
+                </svg>
+
+            </div>
+
+            <strong>{{total_slots}}</strong>
+
+            <span>Weekly slots</span>
+
+        </article>
+
+        <article class="admin-stat stat-available">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 12 3 3 5-6"/>
+
+                </svg>
+
+            </div>
+
+            <strong>{{available_slots}}</strong>
+
+            <span>Available slots</span>
+
+        </article>
+
+        <article class="admin-stat stat-reserved">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+
+                </svg>
+
+            </div>
+
+            <strong>{{reserved_slots}}</strong>
+
+            <span>On hold / Reserved</span>
+
+        </article>
+
+        <article class="admin-stat stat-closed">
+
+            <div class="admin-stat-icon">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 8 8 8m0-8-8 8"/>
+
+                </svg>
+
+            </div>
+
+            <strong>{{closed_slots}}</strong>
+
+            <span>Closed or past</span>
+
+        </article>
+
+    </div>
+
+    <p class="admin-stat-note">
+        Statistics reflect the displayed calendar week.
+        All schedules use Philippine time.
+    </p>
+
+    <!-- SLOT EDITOR -->
+
+    <section id="slot-form"
+             class="admin-slot-editor">
+
+        <div class="slot-editor-heading">
+
+            <div class="slot-editor-icon">
+
+                <svg viewBox="0 0 24 24"
+                     aria-hidden="true">
+
+                    <rect x="3" y="5"
+                          width="18" height="16" rx="2"/>
+
+                    <path d="M8 3v4M16 3v4M3 10h18"/>
+                    <path d="M12 13v5M9.5 15.5h5"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+
+                <span class="admin-eyebrow">
+                    SCHEDULE EDITOR
+                </span>
+
+                <h2>{{form_title}}</h2>
+
+                <p>
+                    Configure the date and time of
+                    a gymnasium session.
+                </p>
+
+            </div>
+
+        </div>
+
+        <form method="post"
+              class="gym-fields"
+              id="slot-editor">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{csrf}}">
+
+            <input type="hidden"
+                   name="action"
+                   value="{{action}}">
+
+            <input type="hidden"
+                   name="id"
+                   value="{{id}}">
+
+            <div class="field">
+
+                <label for="slot-date">
+
+                    Slot date
+                    <span class="required">*</span>
+
+                </label>
+
+                <input
+                    id="slot-date"
+                    type="date"
+                    name="slot_date"
+                    value="{{slot_date}}"
+                    min="{{today}}"
+                    required>
+
+                <span class="error">
+                    {{slot_date_error}}
+                </span>
+
+            </div>
+
+            <div class="field">
+
+                <label for="slot-start">
+
+                    Start time
+                    <span class="required">*</span>
+
+                </label>
+
+                <input
+                    id="slot-start"
+                    type="time"
+                    name="start_time"
+                    value="{{start_time}}"
+                    required>
+
+                <span class="error">
+                    {{start_time_error}}
+                </span>
+
+            </div>
+
+            <div class="field">
+
+                <label for="slot-end">
+
+                    End time
+                    <span class="required">*</span>
+
+                </label>
+
+                <input
+                    id="slot-end"
+                    type="time"
+                    name="end_time"
+                    value="{{end_time}}"
+                    required>
+
+                <span class="error">
+                    {{end_time_error}}
+                </span>
+
+            </div>
+
+            <div class="slot-editor-actions">
+
+                <button type="submit">
+
+                    {{form_title}} &rarr;
+
+                </button>
+
+            </div>
+
         </form>
+
         {{cancel_edit}}
+
     </section>
-    <a href="?page=all_reservations">View all reservations</a>
+
+    <!-- SCHEDULE MANAGEMENT -->
+
+    <div class="admin-calendar-heading">
+
+        <div>
+
+            <h2>Schedule management</h2>
+
+            <p>
+                Select a date or time slot to manage
+                gymnasium availability.
+            </p>
+
+        </div>
+
+    </div>
+
+    {{board}}
+
+    <!-- IMPORTANT INFORMATION -->
+
+    <aside class="admin-schedule-guidelines">
+
+        <div class="guideline-icon">
+
+            <svg viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+                <path d="M12 3 2 21h20L12 3z"/>
+                <path d="M12 9v5M12 17h.01"/>
+
+            </svg>
+
+        </div>
+
+        <div>
+
+            <h3>Important scheduling information</h3>
+
+            <p>
+                Blocking a date or deactivating a slot
+                prevents new bookings. Existing
+                reservations are not automatically
+                cancelled.
+            </p>
+
+            <p>
+                Editing a reserved slot changes its
+                scheduled date or time.
+            </p>
+
+        </div>
+
+    </aside>
+
 </main>
-<script src="js/slots.js" defer></script>
+
+<script src="js/slots.js?v=2" defer></script>

@@ -21,7 +21,7 @@ ini_set('zend.exception_ignore_args', '1');
 set_exception_handler(function (Throwable $error): void {
     error_log((string) $error);
     http_response_code(503);
-    $message = 'The service is temporarily unavailable. Please contact the gym administrator.';
+    $message = 'The service is temporarily unavailable. Please contact the gymnasium administrator.';
     if (($_GET['page'] ?? '') === 'dashboard_data') {
         header('Content-Type: application/json; charset=utf-8');
         exit(json_encode(['error' => $message]));

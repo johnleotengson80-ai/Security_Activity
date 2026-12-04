@@ -2,17 +2,72 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta name="theme-color" content="#064e3b">
+
     <title>{{system}}</title>
+
+    <!-- Existing component styles -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/gym.css">
+    <link rel="stylesheet" href="css/workspace.css">
+    <link rel="stylesheet" href="css/club.css">
+
+    <!-- Unified design system -->
+    <link rel="stylesheet" href="css/design-system.css?v=1">
+    <link rel="stylesheet" href="css/login.css?v=1">
+    <link rel="stylesheet" href="css/authentication.css?v=1">
+    <link rel="stylesheet" href="css/member.css?v=1">
+    <link rel="stylesheet" href="css/booking.css?v=1">
+    <link rel="stylesheet" href="css/reservations.css?v=1">
+    <link rel="stylesheet" href="css/admin-slots.css?v=1">
+    <link rel="stylesheet" href="css/admin-reservations.css?v=1">
+    <link rel="stylesheet" href="css/security-dashboard.css?v=1">
 </head>
+
 <body>
-    <div class="system-name">{{system}}</div>
-    <header><nav aria-label="Main navigation">{{nav}}</nav></header>
+
+    <header class="app-header">
+
+        <a class="brand" href="?page=home">
+
+            <span class="brand-mark" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+            </span>
+
+            {{system}}
+
+        </a>
+
+        <nav aria-label="Main navigation">
+            {{nav}}
+        </nav>
+
+        <div class="account">
+            {{account}}
+        </div>
+
+    </header>
+
     {{content}}
-    <footer>&copy; {{year}} {{owner}}. All rights reserved.</footer>
-    <script src="js/auth.js" defer></script>
+
+    <footer>
+        &copy; {{year}} {{owner}}. All rights reserved.
+    </footer>
+
+    <script
+        src="js/auth.js?v={{auth_version}}"
+        defer
+    ></script>
+
 </body>
 </html>

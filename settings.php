@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Fixed project rules belong here so every page uses the same values.
-define('SYSTEM_NAME', 'Gym Reservation');
+define('SYSTEM_NAME', 'Gymnasium Reservation');
 define('COPYRIGHT_OWNER', 'John Leo M. Tengson');
 define('CURRENT_YEAR', 2026);
 
@@ -32,6 +32,9 @@ define('OTP_RESEND_WINDOW_SECONDS', 900);
 define('IDLE_TIMEOUT_SECONDS', 900);
 define('IDLE_WARNING_SECONDS', 840);
 
+define('SESSION_TIMEOUT_SECONDS', 60);
+define('SESSION_WARNING_SECONDS', 45);
+
 define('IP_FAILURE_LIMIT', 10);
 define('IP_FAILURE_WINDOW_SECONDS', 600);
 define('IP_BLOCK_SECONDS', 600);
@@ -47,7 +50,7 @@ define('SECURITY_QUESTION_BANK', [
     8 => 'First dish cooked',
 ]);
 
-define('ANSWER_MIN', 2);
+define('ANSWER_MIN', 2);    
 define('ANSWER_MAX', 50);
 
 
@@ -68,4 +71,3 @@ define('ACTIVITY_EVENTS', [
 ]);
 
 define('MAX_DAILY_BOOKINGS', 2);
-define('CANCELLATION_HOURS', 2);

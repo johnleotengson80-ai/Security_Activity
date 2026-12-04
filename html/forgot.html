@@ -1,19 +1,92 @@
-<main class="form-page">
-    <h1>Forgot Password</h1>
+<main class="form-page auth-page">
+
+    <div class="auth-heading">
+
+        <div class="auth-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <circle cx="8" cy="8" r="5"/>
+                <path d="m12 12 9 9"/>
+                <path d="m17 17 3-3"/>
+                <path d="m14 14 3-3"/>
+            </svg>
+        </div>
+
+        <span class="auth-eyebrow">
+            ACCOUNT RECOVERY
+        </span>
+
+        <h1>Forgot your password?</h1>
+
+        <p>
+            Enter your username to begin recovering
+            your account.
+        </p>
+
+    </div>
+
     <form method="post" action="?page=forgot">
-        <input type="hidden" name="csrf_token" value="{{csrf}}">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{csrf}}">
+
         <span class="error">{{error_form}}</span>
+
         <div class="field">
-            <label for="username">Username <span class="required">*</span></label>
-            <input id="username" name="username" value="{{username}}" minlength="{{min}}" maxlength="{{max}}" pattern="[A-Za-z][A-Za-z0-9]*" autocomplete="username" required>
+
+            <label for="username">
+                Username <span class="required">*</span>
+            </label>
+
+            <input
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                value="{{username}}"
+                minlength="{{min}}"
+                maxlength="{{max}}"
+                pattern="[A-Za-z][A-Za-z0-9]*"
+                autocomplete="username"
+                required>
+
             <span class="error">{{error_username}}</span>
+
         </div>
+
         <div class="field">
-            <label for="captcha">CAPTCHA <span class="required">*</span></label>
-            <img src="?page=captcha" alt="Six digits to enter below">
-            <input id="captcha" name="captcha" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+
+            <label for="captcha">
+                Security verification
+                <span class="required">*</span>
+            </label>
+
+            <div class="auth-captcha">
+                <img src="?page=captcha"
+                     alt="Six digits to enter below">
+            </div>
+
+            <input
+                id="captcha"
+                name="captcha"
+                placeholder="Enter the six digits"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                autocomplete="off"
+                required>
+
             <span class="error">{{error_captcha}}</span>
+
         </div>
-        <button>Continue</button>
+
+        <button type="submit" class="auth-submit">
+            Continue &rarr;
+        </button>
+
     </form>
+
+    <a class="auth-back" href="?page=login">
+        &larr; Back to login
+    </a>
+
 </main>

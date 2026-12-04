@@ -1,150 +1,581 @@
-<main class="form-page">
-    <h1>Register</h1>
+<link rel="stylesheet" href="css/registration.css?v=3">
+
+<main class="form-page registration">
+
+    <h1>Create your account</h1>
+
+    <!-- REGISTRATION PROGRESS -->
+    <div class="registration-progress" id="registration-progress" hidden>
+
+    <div class="registration-intro">
+
+        <span class="registration-eyebrow">
+            GYMNASIUM PORTAL
+        </span>
+
+        <h2>Your journey starts here.</h2>
+
+        <p>
+            Create your account and reserve your preferred
+            gymnasium schedule.
+        </p>
+
+    </div>
+
+    <div class="progress-information">
+        <span id="step-counter">Step 1 of 6</span>
+        <span id="step-percentage">17%</span>
+    </div>
+
+    <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Registration progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="17"
+    >
+        <div id="progress-fill"></div>
+    </div>
+
+    <div class="step-indicators">
+
+        <div class="registration-step">
+            <span class="step-indicator">1</span>
+            <div>
+                <strong>Personal details</strong>
+                <small>Basic personal information</small>
+            </div>
+        </div>
+
+        <div class="registration-step">
+            <span class="step-indicator">2</span>
+            <div>
+                <strong>Address information</strong>
+                <small>Where you currently live</small>
+            </div>
+        </div>
+
+        <div class="registration-step">
+            <span class="step-indicator">3</span>
+            <div>
+                <strong>Account details</strong>
+                <small>Email and login credentials</small>
+            </div>
+        </div>
+
+        <div class="registration-step">
+            <span class="step-indicator">4</span>
+            <div>
+                <strong>Account recovery</strong>
+                <small>Secure your account</small>
+            </div>
+        </div>
+
+        <div class="registration-step">
+            <span class="step-indicator">5</span>
+            <div>
+                <strong>Emergency contact</strong>
+                <small>Contact information</small>
+            </div>
+        </div>
+
+        <div class="registration-step">
+            <span class="step-indicator">6</span>
+            <div>
+                <strong>Verification</strong>
+                <small>Complete your registration</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="registration-sidebar-footer">
+        Secure account registration
+    </div>
+
+</div>
+
+
+    </div>
+
     <p class="error">{{error_csrf}}</p>
+
     <form method="post" action="?page=register" novalidate>
+
         <input type="hidden" name="csrf_token" value="{{csrf}}">
+
         <div class="honeypot" aria-hidden="true">
-            <label>Website</label>
-            <input type="text" name="website" tabindex="-1">
+            <label for="website">Website</label>
+            <input type="text" name="website" tabindex="-1" id="website">
         </div>
-        <div class="field">
-            <label>ID Number <span class="required">*</span></label>
-            <input name="id_number" placeholder="xxxx-xxxx" value="{{old_id_number}}">
-            <span class="error">{{error_id_number}}</span>
-        </div>
-        <div class="field">
-            <label>First Name <span class="required">*</span></label>
-            <input name="first_name" value="{{old_first_name}}">
-            <span class="error">{{error_first_name}}</span>
-        </div>
-        <div class="field">
-            <label>Middle Name <span class="optional">optional</span></label>
-            <input name="middle_name" value="{{old_middle_name}}">
-            <span class="error">{{error_middle_name}}</span>
-        </div>
-        <div class="field">
-            <label>Family Name <span class="required">*</span></label>
-            <input name="family_name" value="{{old_family_name}}">
-            <span class="error">{{error_family_name}}</span>
-        </div>
-        <div class="field">
-            <label>Name Extension <span class="optional">optional</span></label>
-            <select name="name_extension" id="name_extension">
-            <option value="">None</option>
-            <option value="Jr.">Jr.</option>
-            <option value="Sr.">Sr.</option>
-            <option value="Other">Other</option>
-            </select>
-            <input name="other_extension" id="other_extension" placeholder="I, II, III, IV, IX, X" value="{{old_other_extension}}" hidden>
-            <span class="error">{{error_name_extension}}</span>
-        </div>
-        <div class="field">
-            <label>Birthdate <span class="required">*</span></label>
-            <input type="date" name="birthdate" id="birthdate" value="{{old_birthdate}}">
-            <span class="error">{{error_birthdate}}</span>
-        </div>
-        <div class="field">
-            <label>Age</label>
-            <input name="age" id="age" readonly>
-        </div>
-        <div class="field">
-            <label>Purok/Street <span class="required">*</span></label>
-            <input name="purok_street" value="{{old_purok_street}}">
-            <span class="error">{{error_purok_street}}</span>
-        </div>
-        <div class="field">
-            <label>Barangay <span class="required">*</span></label>
-            <input name="barangay" value="{{old_barangay}}">
-            <span class="error">{{error_barangay}}</span>
-        </div>
-        <div class="field">
-            <label>Municipality/City <span class="required">*</span></label>
-            <input name="municipality_city" value="{{old_municipality_city}}">
-            <span class="error">{{error_municipality_city}}</span>
-        </div>
-        <div class="field">
-            <label>Province <span class="required">*</span></label>
-            <input name="province" value="{{old_province}}">
-            <span class="error">{{error_province}}</span>
-        </div>
-        <div class="field">
-            <label>Country <span class="required">*</span></label>
-            <input name="country" value="{{old_country}}">
-            <span class="error">{{error_country}}</span>
-        </div>
-        <div class="field">
-            <label>ZIP <span class="required">*</span></label>
-            <input name="zip_code" value="{{old_zip_code}}">
-            <span class="error">{{error_zip_code}}</span>
-        </div>
-        <div class="field">
-            <label>Email <span class="required">*</span></label>
-            <input type="email" name="email" value="{{old_email}}">
-            <span class="error">{{error_email}}</span>
-        </div>
-        <div class="field">
-            <label>Username <span class="required">*</span></label>
-            <input name="username" id="username" value="{{old_username}}">
-            <span class="error" id="username_status">{{error_username}}</span>
-        </div>
-        <div class="field">
-            <label>Password <span class="required">*</span></label>
-            <input type="password" name="password" id="password">
-            <span id="password_strength">
-            </span>
-            <span class="error">{{error_password}}</span>
-        </div>
-        <div class="field">
-            <label>Re-enter Password <span class="required">*</span></label>
-            <input type="password" name="re_password" id="re_password">
-            <span class="error">{{error_re_password}}</span>
-        </div>
-        {{question_fields}}
-        <p class="error">{{error_questions}}</p>
-        <div class="field">
-            <label>Emergency Contact Number <span class="required">*</span></label>
-            <input name="emergency_contact" value="{{old_emergency_contact}}">
-            <span class="error">{{error_emergency_contact}}</span>
-        </div>
-        <div class="field">
-            <label>Fitness Goal <span class="required">*</span></label>
-            <select name="fitness_goal">
-            <option value="">Select a goal</option>
-                {{goals}}
-            </select>
-            <span class="error">{{error_fitness_goal}}</span>
-        </div>
-        <div class="field">
-            <label>Membership Plan <span class="required">*</span></label>
-            <select name="membership_plan">
-            <option value="">Select a plan</option>
-                {{plans}}
-            </select>
-            <span class="error">{{error_membership_plan}}</span>
-        </div>
-        <div class="field">
-            <label>Preferred Start Date <span class="required">*</span></label>
-            <input type="date" name="preferred_start_date" value="{{old_preferred_start_date}}">
-            <span class="error">{{error_preferred_start_date}}</span>
-        </div>
-        <div class="field">
-            <label>Health Notes <span class="optional">optional</span></label>
-            <textarea name="health_notes" maxlength="150">{{old_health_notes}}</textarea>
-            <span class="error">{{error_health_notes}}</span>
-        </div>
-        <div class="field">
-            <label>CAPTCHA <span class="required">*</span></label>
-            <img src="?page=captcha" alt="CAPTCHA">
-            <input name="captcha" maxlength="6" autocomplete="off">
-            <span class="error">{{error_captcha}}</span>
-        </div>
-        <div class="field">
-            <label>
-            <input type="checkbox" name="privacy_consent" value="1" {{consent}}> I have read the <a href="?page=privacy">Privacy Notice</a> and agree to the collection and processing of my personal data in accordance with the Data Privacy Act of 2012 (RA 10173).</label>
-            <span class="error">{{error_privacy_consent}}</span>
-        </div>
-        <button type="submit">Register</button>
+
+
+        <!-- ======================================
+             STEP 1: PERSONAL DETAILS
+        ======================================= -->
+
+        <section class="form-group">
+
+            <h2>Personal details</h2>
+
+            <div class="field">
+                <label for="id_number">
+                    ID Number <span class="required">*</span>
+                </label>
+
+                <input
+                    name="id_number"
+                    placeholder="e.g. xxxx-xxxx"
+                    value="{{old_id_number}}"
+                    id="id_number"
+                    maxlength="9">
+
+                <span class="error">{{error_id_number}}</span>
+            </div>
+
+            <div class="field">
+                <label for="first_name">
+                    First Name <span class="required">*</span>
+                </label>
+
+                <input
+                    data-person-name
+                    name="first_name"
+                    placeholder="e.g. Maria"
+                    value="{{old_first_name}}"
+                    id="first_name"
+                    maxlength="50">
+
+                <span class="error">{{error_first_name}}</span>
+            </div>
+
+            <div class="field">
+                <label for="middle_name">
+                    Middle Name <span class="optional">optional</span>
+                </label>
+
+                <input
+                    data-person-name
+                    name="middle_name"
+                    placeholder="e.g. Santos"
+                    value="{{old_middle_name}}"
+                    id="middle_name"
+                    maxlength="50">
+
+                <span class="error">{{error_middle_name}}</span>
+            </div>
+
+            <div class="field">
+                <label for="family_name">
+                    Family Name <span class="required">*</span>
+                </label>
+
+                <input
+                    data-person-name
+                    name="family_name"
+                    placeholder="e.g. Cruz"
+                    value="{{old_family_name}}"
+                    id="family_name"
+                    maxlength="50">
+
+                <span class="error">{{error_family_name}}</span>
+            </div>
+
+            <div class="field">
+                <label for="name_extension">
+                    Name Extension <span class="optional">optional</span>
+                </label>
+
+                <select name="name_extension" id="name_extension">
+                    <option value="">None</option>
+                    <option value="Jr.">Jr.</option>
+                    <option value="Sr.">Sr.</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input
+                    data-person-name
+                    name="other_extension"
+                    id="other_extension"
+                    placeholder="I, II, III, IV, IX, X"
+                    value="{{old_other_extension}}"
+                    hidden>
+
+                <span class="error">{{error_name_extension}}</span>
+            </div>
+
+            <div class="field">
+                <label for="birthdate">
+                    Birthdate <span class="required">*</span>
+                </label>
+
+                <input
+                    type="date"
+                    name="birthdate"
+                    id="birthdate"
+                    value="{{old_birthdate}}">
+
+                <span class="error">{{error_birthdate}}</span>
+            </div>
+
+            <div class="field">
+                <label for="age">Age</label>
+
+                <input
+                    name="age"
+                    placeholder="Calculated from birthdate"
+                    id="age"
+                    readonly>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 2: ADDRESS
+        ======================================= -->
+
+        <section class="form-group">
+
+            <h2>Address</h2>
+
+            <div class="field">
+                <label for="purok_street">
+                    Purok/Street <span class="required">*</span>
+                </label>
+
+                <input
+                    name="purok_street"
+                    placeholder="e.g. Purok 2"
+                    value="{{old_purok_street}}"
+                    id="purok_street">
+
+                <span class="error">{{error_purok_street}}</span>
+            </div>
+
+            <div class="field">
+                <label for="barangay">
+                    Barangay <span class="required">*</span>
+                </label>
+
+                <input
+                    name="barangay"
+                    placeholder="e.g. San Isidro"
+                    value="{{old_barangay}}"
+                    id="barangay">
+
+                <span class="error">{{error_barangay}}</span>
+            </div>
+
+            <div class="field">
+                <label for="municipality_city">
+                    Municipality/City <span class="required">*</span>
+                </label>
+
+                <input
+                    name="municipality_city"
+                    placeholder="e.g. Antipolo"
+                    value="{{old_municipality_city}}"
+                    id="municipality_city">
+
+                <span class="error">{{error_municipality_city}}</span>
+            </div>
+
+            <div class="field">
+                <label for="province">
+                    Province <span class="required">*</span>
+                </label>
+
+                <input
+                    name="province"
+                    placeholder="e.g. Rizal"
+                    value="{{old_province}}"
+                    id="province">
+
+                <span class="error">{{error_province}}</span>
+            </div>
+
+            <div class="field">
+                <label for="country">
+                    Country <span class="required">*</span>
+                </label>
+
+                <input
+                    name="country"
+                    placeholder="e.g. Philippines"
+                    value="{{old_country}}"
+                    id="country">
+
+                <span class="error">{{error_country}}</span>
+            </div>
+
+            <div class="field">
+                <label for="zip_code">
+                    ZIP Code <span class="required">*</span>
+                </label>
+
+                <input
+                    name="zip_code"
+                    placeholder="e.g. 1870"
+                    value="{{old_zip_code}}"
+                    id="zip_code"
+                    maxlength="4"
+                    inputmode="numeric">
+
+                <span class="error">{{error_zip_code}}</span>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 3: ACCOUNT DETAILS
+        ======================================= -->
+
+        <section class="form-group">
+
+            <h2>Account details</h2>
+
+            <div class="field">
+                <label for="email">
+                    Email <span class="required">*</span>
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="e.g. maria@example.com"
+                    value="{{old_email}}"
+                    id="email">
+
+                <span class="error">{{error_email}}</span>
+            </div>
+
+            <div class="field">
+                <label for="username">
+                    Username <span class="required">*</span>
+                </label>
+
+                <input
+                    name="username"
+                    placeholder="e.g. MariaCruz"
+                    id="username"
+                    value="{{old_username}}"
+                    maxlength="20"
+                    autocomplete="username">
+
+                <span class="error" id="username_status">
+                    {{error_username}}
+                </span>
+            </div>
+
+            <div class="field">
+                <label for="password">
+                    Password <span class="required">*</span>
+                </label>
+
+                <div class="password-entry">
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Create a new password"
+                        id="password"
+                        autocomplete="new-password"
+                        aria-describedby="password-policy">
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                        aria-controls="password"
+                        hidden>
+                    </button>
+
+                </div>
+
+                {{password_rules}}
+
+                <span class="error">{{error_password}}</span>
+            </div>
+
+            <div class="field">
+                <label for="re_password">
+                    Re-enter Password <span class="required">*</span>
+                </label>
+
+                <div class="password-entry">
+
+                    <input
+                        type="password"
+                        name="re_password"
+                        placeholder="Type your password again"
+                        id="re_password"
+                        autocomplete="new-password">
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        aria-label="Show confirmation password"
+                        aria-pressed="false"
+                        aria-controls="re_password"
+                        hidden>
+                    </button>
+
+                </div>
+
+                <span class="error" data-password-mismatch>
+                    {{error_re_password}}
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 4: ACCOUNT RECOVERY
+        ======================================= -->
+
+        <section class="form-group questions-group">
+
+            <h2>Account recovery</h2>
+
+            <p>
+                Choose three different security questions.
+                These will help you recover your account
+                if you forget your password.
+            </p>
+
+            {{question_fields}}
+
+            <p class="error">{{error_questions}}</p>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 5: EMERGENCY CONTACT
+        ======================================= -->
+
+        <section class="form-group">
+
+            <h2>Emergency contact</h2>
+
+            <div class="field">
+                <label for="emergency_contact">
+                    Emergency Contact Number
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    name="emergency_contact"
+                    placeholder="e.g. 0912345678"
+                    value="{{old_emergency_contact}}"
+                    id="emergency_contact"
+                    maxlength="11"
+                    inputmode="tel">
+
+                <span class="error">
+                    {{error_emergency_contact}}
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             STEP 6: VERIFICATION
+        ======================================= -->
+
+        <section class="form-group">
+
+            <h2>Verification</h2>
+
+            <div class="field">
+                <label for="captcha">
+                    CAPTCHA <span class="required">*</span>
+                </label>
+
+                <img src="?page=captcha" alt="CAPTCHA">
+
+                <input
+                    name="captcha"
+                    placeholder="Enter the 6 digits in the image"
+                    maxlength="6"
+                    autocomplete="off"
+                    inputmode="numeric"
+                    id="captcha">
+
+                <span class="error">{{error_captcha}}</span>
+            </div>
+
+            <div class="field">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="privacy_consent"
+                        value="1"
+                        {{consent}}>
+
+                    I have read the
+                    <a href="?page=privacy">Privacy Notice</a>
+                    and agree to the collection and processing
+                    of my personal data in accordance with the
+                    Data Privacy Act of 2012 (RA 10173).
+
+                </label>
+
+                <span class="error">
+                    {{error_privacy_consent}}
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             REGISTRATION NAVIGATION
+        ======================================= -->
+
+        <div class="registration-navigation">
+
+    <button
+        type="button"
+        id="previous-step"
+        hidden
+    >
+        &larr; Back
+    </button>
+
+    <button
+        type="button"
+        id="next-step"
+        hidden
+    >
+        Next step &rarr;
+    </button>
+
+    <button
+        type="submit"
+        id="register-submit"
+    >
+        Create account &rarr;
+    </button>
+
+</div>
+
+<p class="registration-login-link">
+    Already have an account?
+    <a href="?page=login">Log in</a>
+</p>
+
     </form>
+
 </main>
-<script src="js/register.js">
-            </script>
+
+<script src="js/register.js?v=5" defer></script>
