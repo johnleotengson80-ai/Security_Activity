@@ -2,7 +2,7 @@
 /* Critique: flatten the calendar grid, give time the strongest weight, and group registration by task. */
 :root {
     --paper: #f5f4ef;
-    --ink: #22241e;
+    --ink: #22241E;
     --muted: #595c52;
     --line: #d9d9cf;
     --surface: #fffefa;
