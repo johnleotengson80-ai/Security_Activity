@@ -290,7 +290,7 @@ button[name="action"][value="confirm_cancellation"]:hover:not(:disabled) {
     margin-bottom: 14px;
 
     background: #dcfce7;
-    color: #15803d;
+    color: #15803D;
 
     border-radius: 16px;
 }
